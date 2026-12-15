@@ -6,7 +6,15 @@
     },
     {
       "source": "/demo",
-      "destination": "/index.html"
+      "destination": "/agenda.html"
+    },
+    {
+      "source": "/agenda",
+      "destination": "/agenda.html"
+    },
+    {
+      "source": "/painel",
+      "destination": "/agenda.html"
     }
   ],
   "headers": [
