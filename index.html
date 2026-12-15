@@ -23,7 +23,7 @@ if(location.pathname==='/agendar'){app.append(el('h1','Agende sua avaliação'),
         email,
         options:{shouldCreateUser:false,emailRedirectTo:'https://fibonacci-management-fibonacciclub.vercel.app/'}
       });
-      say(error?'Não foi possível enviar o link. Confira seu cadastro e tente novamente.':'Se o e-mail estiver autorizado, um link de acesso será enviado. Verifique também a pasta de spam.');
+      say(error?(error.status===429||error.code==='over_email_send_rate_limit'?'Limite temporário de envios atingido. Aguarde a liberação do serviço de e-mail antes de tentar novamente. Repetir o pedido agora não resolverá.':'Não foi possível enviar o link de acesso. Tente novamente mais tarde ou fale com o administrador.'):'Se o e-mail estiver autorizado, um link de acesso será enviado. Verifique também a pasta de spam.');
       button.disabled=false;
     };
   }
