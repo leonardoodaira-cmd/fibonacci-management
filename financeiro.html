@@ -11,7 +11,7 @@ dialog{padding:0;border:1px solid var(--border);border-radius:16px;box-shadow:0 
 <body><div class="shell"><aside class="side">
 <div class="brand"><div class="logo">F</div><div><strong>FIBONACCI</strong><small>MANAGEMENT</small></div></div>
 <div class="navgroup">GESTÃO DA CLÍNICA</div>
-<nav class="nav"><a href="/painel"><i>▦</i> Agenda</a><a class="active" href="/financeiro"><i>▤</i> Financeiro & boletos</a><a href="/agendar" target="_blank" rel="noopener noreferrer"><i>↗</i> Agendamento online</a><button id="logout" type="button"><i>⇥</i> Sair</button></nav>
+<nav class="nav"><a href="/agenda-interna"><i>▦</i> Agenda</a><a class="active" href="/financeiro"><i>▤</i> Financeiro & boletos</a><a href="/agendar" target="_blank" rel="noopener noreferrer"><i>↗</i> Agendamento online</a><button id="logout" type="button"><i>⇥</i> Sair</button></nav>
 <div class="sidefoot">Dados reais protegidos por autenticação e permissões no Supabase.<br>Fibonacci Ateliê Dental</div>
 </aside><main><div class="top"><span>Fibonacci › Gestão › <strong>Boletos e comissões</strong></span><span class="chip">ACESSO ADMINISTRATIVO</span></div>
 <section class="content" id="content"><div class="head"><div><div class="eyebrow">CONTROLE DE RECEBIMENTOS</div><h1>Financeiro e boletos</h1><p class="sub">Acompanhe contratos, parcelas recebidas e comissões por vendedor.</p></div><div class="actions"><button class="btn" id="export">↓ Exportar CSV</button><button class="btn" id="add-seller">＋ Vendedor</button><button class="btn primary" id="add-contract">＋ Novo boleto</button></div></div>
@@ -138,7 +138,7 @@ function show(id){$(id).showModal()}function close(id){$(id).close()}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{view=t.dataset.tab;render()};
 $('search').oninput=e=>{search=e.target.value.trim();render()};
-$('logout').onclick=async()=>{await db.auth.signOut();location.replace('/')};
+$('logout').onclick=async()=>{await db.auth.signOut();location.replace('/entrar')};
 $('add-seller').onclick=()=>{if(!canUse)return;$('seller-form').reset();$('seller-message').textContent='';show('seller-dialog')};
 $('add-contract').onclick=()=>{
  if(!canUse)return;
