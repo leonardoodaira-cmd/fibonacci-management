@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financeiro aberto · Fibonacci Management</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--navy:#112139;--navy2:#0b1a30;--gold:#bda074;--bg:#f5f7fa;--ink:#203149;--muted:#7a8797;--border:#e4e9ef;--green:#218563;--warn:#ab7826;--red:#a75454}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.side{background:var(--navy2);padding:27px 18px;display:flex;flex-direction:column;color:#bac8da}.brand{display:flex;gap:12px;align-items:center;color:white;padding:0 7px 22px;border-bottom:1px solid #ffffff18}.logo{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:11px;color:var(--gold);font:24px Georgia,serif}.brand strong{letter-spacing:2px;font:18px Georgia,serif}.brand small{display:block;letter-spacing:2.4px;color:var(--gold);font-size:9px}.navgroup{font-size:10px;letter-spacing:1.8px;padding:26px 14px 9px;color:#7f90a9}.nav{display:grid;gap:5px}.nav a,.nav button{border:0;background:transparent;text-align:left;color:#b6c3d4;border-radius:9px;padding:12px 14px;display:flex;gap:12px;align-items:center}.nav a.active{background:#ffffff15;color:#fff;box-shadow:inset 3px 0 0 var(--gold)}.nav a:hover,.nav button:hover{background:#ffffff13;color:white}.nav i{width:17px;text-align:center;font-style:normal;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff21;padding:15px 10px;font-size:11px;color:#91a0b3}.top{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;color:#6d7b8d}.top strong{color:var(--ink)}.chip{color:#377c64;background:#e4f6eb;padding:5px 10px;border-radius:99px;font-size:10px;font-weight:750;letter-spacing:.5px}.content{max-width:1550px;margin:auto;padding:33px}.eyebrow{font-size:10px;color:#a88954;font-weight:850;letter-spacing:2px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.head h1{font-size:32px;letter-spacing:-1.2px;line-height:1.2;margin:5px 0}.sub{color:var(--muted);margin:0}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.btn{background:white;color:var(--ink);border:1px solid var(--border);border-radius:9px;padding:10px 14px;display:inline-flex;justify-content:center;align-items:center;gap:7px;font-weight:700}.btn:hover{background:#f5f8fb}.btn.primary{color:white;background:var(--navy);border-color:var(--navy)}.btn.primary:hover{background:#203e60}.btn.small{font-size:12px;padding:7px 10px}.btn:disabled{opacity:.55;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:21px}.stat{border:1px solid var(--border);background:#fff;border-radius:13px;padding:20px}.stat .label{font-size:12px;color:var(--muted)}.stat .num{font-weight:780;letter-spacing:-.6px;font-size:27px;margin:10px 0 0}.stat .hint{font-size:11px;color:#9ba5b4;margin-top:3px}.stat:nth-child(2) .num{color:var(--green)}.stat:nth-child(3) .num{color:#a97a32}.stat:nth-child(4) .num{color:#476b97}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto}.tab{background:transparent;border:0;padding:13px 17px;color:#78879b;white-space:nowrap;font-weight:750;border-bottom:3px solid transparent}.tab.active{color:var(--navy);border-color:var(--gold)}.panel{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:19px 21px;border-bottom:1px solid var(--border)}.panelhead h2{margin:0;font-size:17px}.panelhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.search{padding:10px 12px;border-radius:8px;border:1px solid var(--border);min-width:250px;outline:0}.search:focus,input:focus,select:focus,textarea:focus{outline:2px solid #bda07428;border-color:var(--gold)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:990px;text-align:left}th{background:#fafbfd;color:#8390a2;padding:13px 15px;font-size:10px;letter-spacing:.65px;text-transform:uppercase;font-weight:800;white-space:nowrap}td{padding:14px 15px;border-top:1px solid #eef1f5;vertical-align:middle}td:first-child{font-weight:700}tr:hover td{background:#fcfdff}.money{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted)}.status{border-radius:100px;padding:5px 8px;display:inline-block;background:#fff1dd;color:#9a702c;font-size:10px;font-weight:750;white-space:nowrap}.status.paid{background:#e1f5eb;color:#30815d}.status.partial{background:#eaf0fa;color:#53739b}.empty{padding:58px 24px;text-align:center;color:#8b99ab}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}.progress{height:5px;background:#eaf0f5;border-radius:99px;overflow:hidden;width:110px;margin:7px 0 0}.progress>div{height:100%;background:#64b08c;border-radius:99px}.footer-note{padding:14px 22px;background:#fcfcfd;border-top:1px solid var(--border);color:#8895a7;font-size:11px}.message{min-height:19px;color:#916f41;margin:14px 0;font-weight:650}
+dialog{padding:0;border:1px solid var(--border);border-radius:16px;box-shadow:0 25px 75px #0c1b3060;width:min(570px,calc(100% - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#091527a6}dialog header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}dialog h2{margin:0;font-size:22px;letter-spacing:-.5px}dialog .inner{padding:23px 25px}dialog label{display:block;font-weight:690;color:#506078;font-size:12px;margin-bottom:14px}dialog input,dialog select,dialog textarea{width:100%;padding:11px;border:1px solid #dbe2ea;border-radius:9px;margin-top:6px;color:var(--ink);background:white}dialog textarea{resize:vertical;min-height:56px}dialog footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:9px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.close{border:0;background:none;color:#8794a7;font-size:24px}.detailstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.detailstat{background:#f7f9fc;padding:13px;border-radius:9px}.detailstat span{display:block;color:#8290a1;font-size:11px}.detailstat strong{font-size:20px}.smallnote{color:#8090a2;font-size:11px}.history{margin:18px 0 0}.history h3{font-size:14px;margin:10px 0}.hist-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef1f4}.hist-row small{display:block;color:#8c98a9}.warning{color:#99642c}.access{max-width:580px;margin:90px auto;border:1px solid var(--border);background:white;border-radius:15px;padding:35px}.access h1{font-size:25px}.access p{color:#64738a}.hide{display:none!important}
+@media(max-width:1080px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:730px){.shell{display:block}.side{padding:14px}.brand{padding:0 5px 10px;border:0}.navgroup,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:9px}.top{height:52px;padding:0 15px}.content{padding:22px 13px}.head{display:block}.head h1{font-size:27px}.actions{margin-top:17px}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:21px}.panelhead{padding:13px}.search{min-width:0;width:100%}.twocol{grid-template-columns:1fr}}
+ .notice-public{background:#fff8e7;border:1px solid #f0dfb5;border-radius:10px;padding:13px 17px;color:#785a29;font-size:12px;margin:0 0 20px}.notice-public strong{font-weight:800}</style></head>
+<body><div class="shell"><aside class="side">
+<div class="brand"><div class="logo">F</div><div><strong>FIBONACCI</strong><small>MANAGEMENT</small></div></div>
+<div class="navgroup">GESTÃO DA CLÍNICA</div>
+<nav class="nav"><a href="/painel"><i>▦</i> Agenda</a><a class="active" href="/financeiro"><i>▤</i> Financeiro & boletos</a><a href="/agendar" target="_blank" rel="noopener noreferrer"><i>↗</i> Agendamento online</a><a href="/agenda"><i>↶</i> Voltar à agenda</a></nav>
+<div class="sidefoot">Registros apenas neste navegador.<br>Fibonacci Ateliê Dental</div>
+</aside><main><div class="top"><span>Fibonacci › Gestão › <strong>Boletos e comissões</strong></span><span class="chip">ACESSO LIVRE</span></div>
+<section class="content" id="content"><div class="head"><div><div class="eyebrow">CONTROLE DE RECEBIMENTOS</div><h1>Financeiro e boletos</h1><p class="sub">Acompanhe contratos, parcelas recebidas e comissões por vendedor.</p></div><div class="actions"><button class="btn" id="export">↓ Exportar CSV</button><button class="btn" id="add-seller">＋ Vendedor</button><button class="btn primary" id="add-contract">＋ Novo boleto</button></div></div>
+<div class="notice-public"><strong>Planilha com acesso direto.</strong> Os registros ficam somente neste navegador; não são compartilhados com a equipe nem enviados ao banco de dados da clínica. Não utilize dados pessoais reais de pacientes nesta versão aberta.</div><div class="stats"><div class="stat"><div class="label">Total contratado</div><div class="num" id="sum-contracts">—</div><div class="hint">Valor integral dos contratos</div></div>
+<div class="stat"><div class="label">Total recebido</div><div class="num" id="sum-received">—</div><div class="hint">Pagamentos efetivamente lançados</div></div>
+<div class="stat"><div class="label">Saldo a receber</div><div class="num" id="sum-balance">—</div><div class="hint">Contratado menos recebido</div></div>
+<div class="stat"><div class="label">Comissão liberada a repassar</div><div class="num" id="sum-due">—</div><div class="hint">Após recuperação da base de R$ 2.500</div></div></div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="contracts">Boletos e pacientes</button><button class="tab" data-tab="receipts">Pagamentos recebidos</button><button class="tab" data-tab="sellers">Vendedores</button><button class="tab" data-tab="commissions">Comissões</button></div>
+<div class="panel"><div class="panelhead"><div><h2 id="table-title">Boletos por paciente</h2><p id="table-subtitle">Atualização automática conforme pagamentos registrados.</p></div><input id="search" class="search" type="search" placeholder="Buscar paciente ou vendedor" aria-label="Pesquisar"></div>
+<div class="tablewrap" id="table-container"><div class="empty">Carregando dados financeiros...</div></div>
+<div class="footer-note">Regra: comissão total = 15% × máx.(valor contratado − R$ 2.500, R$ 0). Comissão liberada acompanha o valor efetivamente recebido acima da base de R$ 2.500. Repasse ao vendedor é registrado separadamente.</div></div>
+<p class="message" id="message" role="status"></p>
+</section>
+</main></div>
+<dialog id="contract-dialog"><form id="contract-form"><header><div><div class="eyebrow">NOVO CONTRATO</div><h2>Cadastrar boleto</h2></div><button class="close" type="button" data-close>×</button></header>
+<div class="inner"><div class="twocol"><label>Paciente<input name="patient_name" required maxlength="120" placeholder="Nome completo"></label><label>WhatsApp<input name="patient_phone" type="tel" placeholder="(11) 99999-9999"></label></div>
+<div class="twocol"><label>Valor total (R$)<input name="total_amount" required type="number" step=".01" min=".01" placeholder="5000.00"></label><label>Vendedor<select name="seller_id" id="seller-picker" required></select></label></div>
+<div class="twocol"><label>Quantidade de parcelas<input name="installments" type="number" min="1" max="72" value="6" required></label><label>Vencimento da 1ª parcela<input name="first_due" type="date"></label></div>
+<div class="twocol"><label>Já recebido na abertura (R$)<input name="initial_received" type="number" min="0" step=".01" value="0"></label><label>Data desse recebimento<input name="initial_date" type="date"></label></div>
+<label>Observações<textarea name="notes" maxlength="1000" placeholder="Condições negociadas, entrada, observações"></textarea></label>
+<div class="smallnote">A base de custo é fixa em R$ 2.500 e a comissão é 15% sobre o valor acima da base.</div><p class="message" id="contract-message"></p></div>
+<footer><button class="btn" data-close type="button">Cancelar</button><button class="btn primary" id="contract-save" type="submit">Salvar contrato</button></footer></form></dialog>
+<dialog id="seller-dialog"><form id="seller-form"><header><div><div class="eyebrow">EQUIPE COMERCIAL</div><h2>Cadastrar vendedor</h2></div><button class="close" data-close type="button">×</button></header><div class="inner"><label>Nome do vendedor<input name="name" required maxlength="120" placeholder="Nome do responsável pelas vendas"></label><p class="message" id="seller-message"></p></div><footer><button class="btn" data-close type="button">Cancelar</button><button class="btn primary" id="seller-save" type="submit">Adicionar vendedor</button></footer></form></dialog>
+<dialog id="receipt-dialog"><form id="receipt-form"><header><div><div class="eyebrow">RECEBIMENTO DE BOLETO</div><h2>Lançar pagamento</h2></div><button class="close" data-close type="button">×</button></header>
+<div class="inner"><p id="receipt-patient" class="muted"></p><div class="twocol"><label>Valor recebido (R$)<input name="amount" type="number" min=".01" step=".01" required></label><label>Data do recebimento<input name="received_on" type="date" required></label></div>
+<div class="twocol"><label>Nº da parcela (opcional)<input name="installment_number" type="number" min="1" max="72"></label><label>Descrição<input name="notes" maxlength="250" placeholder="Pix, boleto, entrada..."></label></div><p class="smallnote">Cada lançamento soma ao valor já pago. Se for necessário corrigir um lançamento, use a opção de estorno no histórico.</p><p class="message" id="receipt-message"></p></div>
+<footer><button class="btn" data-close type="button">Cancelar</button><button class="btn primary" id="receipt-save" type="submit">Registrar recebimento</button></footer></form></dialog>
+<dialog id="payout-dialog"><form id="payout-form"><header><div><div class="eyebrow">REPASSE DE COMISSÃO</div><h2>Registrar repasse</h2></div><button class="close" data-close type="button">×</button></header>
+<div class="inner"><p id="payout-seller" class="muted"></p><div class="twocol"><label>Valor repassado (R$)<input name="amount" type="number" min=".01" step=".01" required></label><label>Data do repasse<input name="paid_on" type="date" required></label></div><label>Observação<input name="notes" maxlength="250" placeholder="Transferência, Pix..."></label><p class="message" id="payout-message"></p></div><footer><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" id="payout-save" type="submit">Registrar repasse</button></footer></form></dialog>
+<dialog id="detail-dialog"><header><div><div class="eyebrow">CONTROLE DO PACIENTE</div><h2 id="detail-title">Contrato</h2></div><button type="button" class="close" data-close>×</button></header><div class="inner" id="detail-content"></div><footer><button class="btn" data-close type="button">Fechar</button></footer></dialog>
+<script type="module">
+const LOCAL_KEY='fibonacci_publico_financeiro_v1';
+const TABLES=['boleto_sellers','boleto_contracts','boleto_receipts','boleto_commission_payouts'];
+function readLocal(){
+ try{const data=JSON.parse(localStorage.getItem(LOCAL_KEY)||'{}');return Object.fromEntries(TABLES.map(t=>[t,Array.isArray(data[t])?data[t]:[]]))}
+ catch{return Object.fromEntries(TABLES.map(t=>[t,[]]))}
+}
+function writeLocal(data){localStorage.setItem(LOCAL_KEY,JSON.stringify(data))}
+function localId(){return typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'local-'+Date.now()+'-'+Math.random().toString(36).slice(2)}
+const db={from(table){
+ const q={kind:'select',payload:null,fields:'*',filters:[],window:null,singleValue:false};
+ const chain={
+  select(fields){q.fields=fields;return chain},
+  insert(data){q.kind='insert';q.payload=data;return chain},
+  update(data){q.kind='update';q.payload=data;return chain},
+  eq(k,v){q.filters.push(x=>x[k]===v);return chain},
+  is(k,v){q.filters.push(x=>v==null?x[k]==null:x[k]===v);return chain},
+  range(a,b){q.window=[a,b];return chain},
+  single(){q.singleValue=true;return chain},
+  then(resolve,reject){
+   const exec=async()=>{
+    try{
+     const data=readLocal();
+     if(!TABLES.includes(table))throw Error('Tabela não autorizada');
+     if(q.kind==='select'){
+      let list=data[table].filter(x=>q.filters.every(fn=>fn(x)));
+      if(q.window)list=list.slice(q.window[0],q.window[1]+1);
+      return {data:q.singleValue?(list[0]||null):list,error:null}
+     }
+     if(q.kind==='insert'){
+      const rows=(Array.isArray(q.payload)?q.payload:[q.payload]).map(item=>({...item,id:localId(),created_at:new Date().toISOString()}));
+      if(table==='boleto_sellers'&&rows.some(row=>data[table].some(x=>x.name?.trim().toLowerCase()===row.name?.trim().toLowerCase())))throw Error('Vendedor já cadastrado');
+      data[table].push(...rows);writeLocal(data);
+      return {data:q.singleValue?rows[0]:null,error:null}
+     }
+     if(q.kind==='update'){
+      for(const row of data[table])if(q.filters.every(fn=>fn(row)))Object.assign(row,q.payload);
+      writeLocal(data);return {data:null,error:null}
+     }
+     throw Error('Operação não suportada')
+    }catch(e){return {data:null,error:{message:e.message}}}
+   };
+   return Promise.resolve().then(exec).then(resolve,reject)
+  }
+ };
+ return chain;
+}};
+
+const $=id=>document.getElementById(id),money=c=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100),toC=v=>Math.round(Number(v||0)*100),dateToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const toStr=c=>(c/100).toFixed(2);
+const csvAmount=c=>toStr(c).replace('.',',');
+const node=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!=null)e.textContent=String(txt);if(cls)e.className=cls;return e},message=(t)=>{$('message').textContent=t};
+let sellers=[],contracts=[],receipts=[],payouts=[],view='contracts',search='',selected=null,canUse=false;
+const sums=(list)=>list.reduce((s,x)=>s+toC(x.amount),0),byId=(id)=>contracts.find(x=>x.id===id),sellerFor=c=>sellers.find(s=>s.id===c.seller_id)?.name||'Vendedor não localizado';
+const metrics=c=>{
+ const value=toC(c.total_amount),received=sums(receipts.filter(r=>r.contract_id===c.id&&!r.voided_at));
+ const totalCommission=Math.round(Math.max(value-250000,0)*.15);
+ const unlocked=Math.min(totalCommission,Math.round(Math.max(Math.min(received,value)-250000,0)*.15));
+ const repaid=sums(payouts.filter(p=>p.contract_id===c.id&&!p.voided_at));
+ return {value,received,balance:Math.max(value-received,0),totalCommission,unlocked,repaid,due:Math.max(unlocked-repaid,0),overRepaid:Math.max(repaid-unlocked,0),pending:Math.max(totalCommission-unlocked,0)}
+};
+function displayAccess(){
+ const content=$('content');content.replaceChildren();const card=node('div',null,'access');
+ card.append(node('div','FINANCEIRO PROTEGIDO','eyebrow'),node('h1','Acesso administrativo necessário'));
+ card.append(node('p','Os boletos e os dados financeiros dos pacientes são exclusivos do administrador autorizado. O sistema não disponibiliza esses dados por link público.'));
+ const link=node('a','Entrar com e-mail autorizado','btn primary');link.href='/';card.append(link);content.append(card)
+}
+function safeBtn(label,onClick,cls='btn small'){const b=node('button',label,cls);b.type='button';b.onclick=onClick;return b}
+function tbl(headers,rows){const wrap=node('table');const thead=node('thead'),tr=node('tr');headers.forEach(x=>tr.append(node('th',x)));thead.append(tr);wrap.append(thead);const body=node('tbody');rows.forEach(row=>{const tr=node('tr');row.forEach(cell=>{const td=node('td');if(cell instanceof Node)td.append(cell);else td.textContent=String(cell??'');tr.append(td)});body.append(tr)});wrap.append(body);return wrap}
+function empty(title,detail){const d=node('div',null,'empty');d.append(node('strong',title),node('p',detail));return d}
+function render(){
+ if(!canUse)return;
+ const all=contracts.map(c=>({...c,...metrics(c),sellerName:sellerFor(c)}));
+ const total=k=>all.reduce((sum,r)=>sum+r[k],0);
+ $('sum-contracts').textContent=money(total('value')),$('sum-received').textContent=money(total('received')),$('sum-balance').textContent=money(total('balance')),$('sum-due').textContent=money(total('due'));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===view));
+ const titles={contracts:['Boletos por paciente','Os valores são recalculados após cada recebimento.'],receipts:['Histórico de pagamentos','Parcelas pagas, estornos e datas de recebimento.'],sellers:['Vendedores','Desempenho por responsável comercial.'],commissions:['Comissões de vendedores','15% sobre cada contrato menos R$ 2.500 de custo.']};
+ $('table-title').textContent=titles[view][0],$('table-subtitle').textContent=titles[view][1];
+ const term=search.toLocaleLowerCase('pt-BR');
+ const inSearch=r=>!term||r.patient_name?.toLocaleLowerCase('pt-BR').includes(term)||r.sellerName?.toLocaleLowerCase('pt-BR').includes(term);
+ const container=$('table-container');container.replaceChildren();
+ if(view==='contracts'){
+   const arr=all.filter(inSearch).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+   if(!arr.length){container.append(empty('Nenhum contrato encontrado','Cadastre o primeiro boleto e selecione um vendedor.'));return}
+   container.append(tbl(['Paciente / vendedor','Valor contratado','Já recebeu','Saldo devedor','Progresso','Comissão total','Situação','Ações'],arr.map(r=>{
+     const who=node('div');who.append(node('strong',r.patient_name),node('div',r.sellerName,'muted'));
+     const progress=node('div');progress.append(node('span',Math.min(100,Math.floor(100*r.received/r.value))+'%'));const bar=node('div',null,'progress'),fill=node('div');fill.style.width=Math.min(100,Math.floor(100*r.received/r.value))+'%';bar.append(fill);progress.append(bar);
+     const status=node('span',r.balance===0?'Quitado':r.received>0?'Parcial':'Em aberto','status '+(r.balance===0?'paid':r.received>0?'partial':''));
+     const actions=node('div');actions.style.display='flex';actions.style.gap='6px';actions.append(safeBtn('Receber',()=>openReceipt(r.id),'btn small primary'),safeBtn('Detalhes',()=>openDetails(r.id)));
+     return[who,money(r.value),money(r.received),money(r.balance),progress,money(r.totalCommission),status,actions]
+   })));
+ }else if(view==='receipts'){
+   const arr=receipts.map(r=>{const c=byId(r.contract_id);return {...r,patient_name:c?.patient_name||'Contrato',sellerName:c?sellerFor(c):''}}).filter(inSearch).sort((a,b)=>b.received_on.localeCompare(a.received_on));
+   if(!arr.length){container.append(empty('Nenhum pagamento lançado','Use o botão “Receber” no cadastro de cada paciente.'));return}
+   container.append(tbl(['Data','Paciente','Vendedor','Parcela','Valor recebido','Situação','Ações'],arr.map(r=>{
+     const btn=r.voided_at?node('span','Estornado','muted'):safeBtn('Estornar',()=>voidReceipt(r.id));
+     return [r.received_on.split('-').reverse().join('/'),r.patient_name,r.sellerName,r.installment_number||'—',money(toC(r.amount)),r.voided_at?'Estornado':'Confirmado',btn]
+   })));
+ }else if(view==='sellers'){
+   const rows=sellers.filter(s=>!term||s.name.toLocaleLowerCase('pt-BR').includes(term)).map(s=>{
+     const cs=all.filter(c=>c.seller_id===s.id),sum=k=>cs.reduce((a,c)=>a+c[k],0);
+     return[s.name,String(cs.length),money(sum('value')),money(sum('received')),money(sum('totalCommission')),money(sum('due')),s.active?'Ativo':'Inativo']
+   });
+   container.append(rows.length?tbl(['Vendedor','Contratos','Total vendido','Recebido','Comissão total','Disponível para repasse','Situação'],rows):empty('Nenhum vendedor cadastrado','Cadastre os responsáveis pelas vendas antes de lançar boletos.'));
+ }else if(view==='commissions'){
+   const arr=all.filter(inSearch).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+   if(!arr.length){container.append(empty('Sem comissões ainda','Comissões aparecerão após cadastrar contratos.'));return}
+   container.append(tbl(['Vendedor / paciente','Base (contrato − R$ 2.500)','Comissão 15%','Liberada pelo recebimento','Já repassada','A repassar','Ações'],arr.map(r=>{
+     const who=node('div');who.append(node('strong',r.sellerName),node('div',r.patient_name,'muted'));
+     const actions=node('div');actions.style.display='flex';actions.style.gap='6px';
+     const btn=safeBtn('Repassar',()=>openPayout(r.id),'btn small primary');btn.disabled=r.due<=0;actions.append(btn,safeBtn('Histórico',()=>openDetails(r.id)));
+     return[who,money(Math.max(r.value-250000,0)),money(r.totalCommission),money(r.unlocked),money(r.repaid),r.overRepaid>0?node('span','Revisar repasse excedente: '+money(r.overRepaid),'warning'):money(r.due),actions]
+   })));
+ }
+}
+async function getAll(table){
+ let out=[];
+ for(let start=0;start<5000;start+=1000){
+  const{data,error}=await db.from(table).select('*').range(start,start+999);
+  if(error)throw error;
+  out.push(...(data||[]));if((data||[]).length<1000)break;
+ }
+ return out
+}
+async function refresh(){
+ try{
+ const [s,c,r,p]=await Promise.all(['boleto_sellers','boleto_contracts','boleto_receipts','boleto_commission_payouts'].map(getAll));
+ sellers=s;contracts=c;receipts=r;payouts=p;render();
+ }catch(e){message('Falha ao atualizar dados. Confira a conexão e as permissões de acesso.')}
+}
+async function start(){canUse=true;await refresh();}
+function show(id){$(id).showModal()}function close(id){$(id).close()}
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{view=t.dataset.tab;render()};
+$('search').oninput=e=>{search=e.target.value.trim();render()};
+
+$('add-seller').onclick=()=>{if(!canUse)return;$('seller-form').reset();$('seller-message').textContent='';show('seller-dialog')};
+$('add-contract').onclick=()=>{
+ if(!canUse)return;
+ $('contract-form').reset();$('contract-message').textContent='';$('contract-form').elements.initial_date.value=dateToday();
+ const picker=$('seller-picker');picker.replaceChildren();for(const s of sellers.filter(s=>s.active)){const op=node('option',s.name);op.value=s.id;picker.append(op)}
+ if(!picker.options.length){message('Antes de cadastrar um boleto, adicione um vendedor.');return}
+ show('contract-dialog')
+};
+$('seller-form').onsubmit=async e=>{
+ e.preventDefault();const btn=$('seller-save');btn.disabled=true;const name=new FormData(e.currentTarget).get('name').trim();
+ const {error}=await db.from('boleto_sellers').insert({name});btn.disabled=false;
+ if(error){$('seller-message').textContent='Não foi possível cadastrar. Verifique se o vendedor já existe.';return}
+ close('seller-dialog');await refresh();message('Vendedor cadastrado com sucesso.');view='sellers';render()
+};
+$('contract-form').onsubmit=async e=>{
+ e.preventDefault();const b=$('contract-save');b.disabled=true;const v=Object.fromEntries(new FormData(e.currentTarget));
+ const total=toC(v.total_amount),initial=toC(v.initial_received);
+ if(total<=0||initial<0||initial>total||!v.seller_id){$('contract-message').textContent='Confira o valor contratado, o vendedor e o valor já recebido.';b.disabled=false;return}
+ const payload={patient_name:String(v.patient_name||'').trim(),patient_phone:String(v.patient_phone||'').trim()||null,seller_id:v.seller_id,total_amount:toStr(total),installments:Number(v.installments),first_due:v.first_due||null,notes:v.notes||null,cost_base:2500,commission_rate:.15};
+ const {data:contract,error}=await db.from('boleto_contracts').insert(payload).select('id').single();
+ if(error){$('contract-message').textContent='Não foi possível salvar o contrato. Confira os campos.';b.disabled=false;return}
+ if(initial>0){
+  const{error:e2}=await db.from('boleto_receipts').insert({contract_id:contract.id,amount:toStr(initial),received_on:v.initial_date||dateToday(),notes:'Recebimento inicial'});
+  if(e2){close('contract-dialog');await refresh();message('Contrato salvo, mas o pagamento inicial não foi incluído. Abra o contrato e registre o recebimento.');b.disabled=false;return}
+ }
+ close('contract-dialog');b.disabled=false;await refresh();message('Contrato registrado. Os cálculos foram atualizados automaticamente.');view='contracts';render()
+};
+function openReceipt(id){
+ selected=id;const c=byId(id),m=metrics(c);
+ $('receipt-form').reset();$('receipt-patient').textContent=c.patient_name+' · Saldo a receber: '+money(m.balance);$('receipt-message').textContent='';
+ $('receipt-form').elements.received_on.value=dateToday();$('receipt-form').elements.amount.max=toStr(m.balance);
+ if(m.balance<=0){message('O contrato está totalmente pago.');return}
+ show('receipt-dialog')
+}
+$('receipt-form').onsubmit=async e=>{
+ e.preventDefault();const c=byId(selected),m=metrics(c),v=Object.fromEntries(new FormData(e.currentTarget)),n=toC(v.amount),b=$('receipt-save');
+ if(n<=0||n>m.balance){$('receipt-message').textContent='O recebimento deve ser positivo e não pode ultrapassar o saldo do contrato.';return}
+ b.disabled=true;const row={contract_id:selected,amount:toStr(n),received_on:v.received_on,installment_number:v.installment_number?Number(v.installment_number):null,notes:v.notes||null};
+ const{error}=await db.from('boleto_receipts').insert(row);b.disabled=false;
+ if(error){$('receipt-message').textContent='Não foi possível registrar o recebimento. Tente novamente.';return}
+ close('receipt-dialog');await refresh();message('Pagamento lançado. Saldo e comissão recalculados.')
+};
+async function voidReceipt(id){
+ if(!confirm('Estornar este pagamento? O saldo do paciente e a comissão serão recalculados.'))return;
+ const{error}=await db.from('boleto_receipts').update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null);
+ if(error){message('Não foi possível estornar o pagamento.');return}
+ await refresh();message('Pagamento estornado. Valores recalculados.')
+}
+function openPayout(id){
+ selected=id;const c=byId(id),m=metrics(c);if(m.due<=0)return;
+ $('payout-form').reset();$('payout-form').elements.paid_on.value=dateToday();$('payout-form').elements.amount.max=toStr(m.due);
+ $('payout-seller').textContent=sellerFor(c)+' · Disponível para repasse: '+money(m.due);
+ $('payout-message').textContent='';show('payout-dialog')
+}
+$('payout-form').onsubmit=async e=>{
+ e.preventDefault();const m=metrics(byId(selected)),v=Object.fromEntries(new FormData(e.currentTarget)),n=toC(v.amount),btn=$('payout-save');
+ if(n<=0||n>m.due){$('payout-message').textContent='O valor não pode ultrapassar a comissão liberada ainda não repassada.';return}
+ btn.disabled=true;const{error}=await db.from('boleto_commission_payouts').insert({contract_id:selected,amount:toStr(n),paid_on:v.paid_on,notes:v.notes||null});btn.disabled=false;
+ if(error){$('payout-message').textContent='Não foi possível registrar o repasse.';return}
+ close('payout-dialog');await refresh();message('Repasse registrado. Comissão pendente atualizada.')
+};
+function openDetails(id){
+ const c=byId(id);if(!c)return;
+ const m=metrics(c);$('detail-title').textContent=c.patient_name;
+ const root=$('detail-content');root.replaceChildren();
+ root.append(node('p','Vendedor: '+sellerFor(c)+' · '+c.installments+' parcelas · 1º vencimento: '+(c.first_due||'não informado'),'muted'));
+ const stats=node('div',null,'detailstats');
+ for(const [name,val] of [['Contrato',m.value],['Já recebeu',m.received],['Saldo devedor',m.balance],['Comissão 15%',m.totalCommission],['Comissão liberada',m.unlocked],['Repasse pendente',m.due]]){
+  const item=node('div',null,'detailstat');item.append(node('span',name),node('strong',money(val)));stats.append(item)
+ }
+ root.append(stats);
+ const actions=node('div',null,'actions');actions.style.marginTop='16px';
+ actions.append(safeBtn('＋ Registrar pagamento',()=>{close('detail-dialog');openReceipt(id)},'btn small primary'),safeBtn('Ver comissões',()=>{close('detail-dialog');view='commissions';render()}));
+ root.append(actions);
+ const history=node('div',null,'history');history.append(node('h3','Histórico de recebimentos'));
+ const rr=receipts.filter(r=>r.contract_id===id).sort((a,b)=>b.received_on.localeCompare(a.received_on));
+ if(!rr.length)history.append(node('p','Nenhum pagamento recebido ainda.','muted'));
+ for(const p of rr){const row=node('div',null,'hist-row');const info=node('div');info.append(node('strong',money(toC(p.amount))+(p.voided_at?' · ESTORNADO':'')),node('small',p.received_on.split('-').reverse().join('/')+(p.installment_number?' · Parcela '+p.installment_number:'')));row.append(info);if(!p.voided_at)row.append(safeBtn('Estornar',async()=>{close('detail-dialog');await voidReceipt(p.id)}));history.append(row)}
+ const pp=payouts.filter(p=>p.contract_id===id);
+ history.append(node('h3','Repasses ao vendedor'));
+ if(!pp.length)history.append(node('p','Nenhum repasse lançado.','muted'));
+ for(const p of pp){const row=node('div',null,'hist-row');row.append(node('span',money(toC(p.amount))+(p.voided_at?' · ESTORNADO':'')),node('small',p.paid_on.split('-').reverse().join('/')));history.append(row)}
+ root.append(history);show('detail-dialog')
+}
+function csvSafe(value){const str=String(value??'');return '"'+( /^[=+\-@]/.test(str)?"'":"")+str.replaceAll('"','""')+'"'}
+$('export').onclick=()=>{
+ if(!canUse)return;const rows=[['Paciente','Telefone','Vendedor','Valor contratado','Valor recebido','Saldo a receber','Base de custo','Comissão total 15%','Comissão liberada','Comissão repassada','Comissão a repassar','Parcelas','1o vencimento']];
+ for(const c of contracts){const m=metrics(c);rows.push([c.patient_name,c.patient_phone||'',sellerFor(c),csvAmount(m.value),csvAmount(m.received),csvAmount(m.balance),'2500,00',csvAmount(m.totalCommission),csvAmount(m.unlocked),csvAmount(m.repaid),csvAmount(m.due),c.installments,c.first_due||''])}
+ const text='\ufeff'+rows.map(row=>row.map(csvSafe).join(';')).join('\r\n'),blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='fibonacci-boletos-'+dateToday()+'.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+start();
+</script></body></html>
