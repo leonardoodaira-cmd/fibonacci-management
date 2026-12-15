@@ -47,6 +47,7 @@ import{createClient}from'https://esm.sh/@supabase/supabase-js@2.49.4';
 const db=createClient('https://utgnupyeeofnlwinlbgt.supabase.co','sb_publishable_tBnfZ__L7I1-RWHfLQ-4KA_Cmu9x7-2',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id),money=c=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100),toC=v=>Math.round(Number(v||0)*100),dateToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const toStr=c=>(c/100).toFixed(2);
+const csvAmount=c=>toStr(c).replace('.',',');
 const node=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!=null)e.textContent=String(txt);if(cls)e.className=cls;return e},message=(t)=>{$('message').textContent=t};
 let sellers=[],contracts=[],receipts=[],payouts=[],view='contracts',search='',selected=null,canUse=false;
 const sums=(list)=>list.reduce((s,x)=>s+toC(x.amount),0),byId=(id)=>contracts.find(x=>x.id===id),sellerFor=c=>sellers.find(s=>s.id===c.seller_id)?.name||'Vendedor não localizado';
@@ -55,7 +56,7 @@ const metrics=c=>{
  const totalCommission=Math.round(Math.max(value-250000,0)*.15);
  const unlocked=Math.min(totalCommission,Math.round(Math.max(Math.min(received,value)-250000,0)*.15));
  const repaid=sums(payouts.filter(p=>p.contract_id===c.id&&!p.voided_at));
- return {value,received,balance:Math.max(value-received,0),totalCommission,unlocked,repaid,due:Math.max(unlocked-repaid,0),pending:Math.max(totalCommission-unlocked,0)}
+ return {value,received,balance:Math.max(value-received,0),totalCommission,unlocked,repaid,due:Math.max(unlocked-repaid,0),overRepaid:Math.max(repaid-unlocked,0),pending:Math.max(totalCommission-unlocked,0)}
 };
 function displayAccess(){
  const content=$('content');content.replaceChildren();const card=node('div',null,'access');
@@ -107,7 +108,7 @@ function render(){
      const who=node('div');who.append(node('strong',r.sellerName),node('div',r.patient_name,'muted'));
      const actions=node('div');actions.style.display='flex';actions.style.gap='6px';
      const btn=safeBtn('Repassar',()=>openPayout(r.id),'btn small primary');btn.disabled=r.due<=0;actions.append(btn,safeBtn('Histórico',()=>openDetails(r.id)));
-     return[who,money(Math.max(r.value-250000,0)),money(r.totalCommission),money(r.unlocked),money(r.repaid),money(r.due),actions]
+     return[who,money(Math.max(r.value-250000,0)),money(r.totalCommission),money(r.unlocked),money(r.repaid),r.overRepaid>0?node('span','Revisar repasse excedente: '+money(r.overRepaid),'warning'):money(r.due),actions]
    })));
  }
 }
@@ -225,7 +226,7 @@ function openDetails(id){
 function csvSafe(value){const str=String(value??'');return '"'+( /^[=+\-@]/.test(str)?"'":"")+str.replaceAll('"','""')+'"'}
 $('export').onclick=()=>{
  if(!canUse)return;const rows=[['Paciente','Telefone','Vendedor','Valor contratado','Valor recebido','Saldo a receber','Base de custo','Comissão total 15%','Comissão liberada','Comissão repassada','Comissão a repassar','Parcelas','1o vencimento']];
- for(const c of contracts){const m=metrics(c);rows.push([c.patient_name,c.patient_phone||'',sellerFor(c),toStr(m.value),toStr(m.received),toStr(m.balance),'2500.00',toStr(m.totalCommission),toStr(m.unlocked),toStr(m.repaid),toStr(m.due),c.installments,c.first_due||''])}
+ for(const c of contracts){const m=metrics(c);rows.push([c.patient_name,c.patient_phone||'',sellerFor(c),csvAmount(m.value),csvAmount(m.received),csvAmount(m.balance),'2500,00',csvAmount(m.totalCommission),csvAmount(m.unlocked),csvAmount(m.repaid),csvAmount(m.due),c.installments,c.first_due||''])}
  const text='\ufeff'+rows.map(row=>row.map(csvSafe).join(';')).join('\r\n'),blob=new Blob([text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='fibonacci-boletos-'+dateToday()+'.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 };
