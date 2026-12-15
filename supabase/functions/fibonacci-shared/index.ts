@@ -1,0 +1,138 @@
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+
+const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+let adminKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+try {
+  const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+  if (keys.default) adminKey = keys.default;
+} catch (_) { /* legacy key fallback */ }
+const admin = createClient(supabaseUrl, adminKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const allowedTables = ['appointments','boleto_sellers','boleto_contracts','boleto_receipts','boleto_commission_payouts'] as const;
+type Table = typeof allowedTables[number];
+const uuidRe = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+const timeRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
+const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+const allowedOrigin = (origin: string|null) => !origin || /^https:\/\/fibonacci-management(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin);
+function json(body: unknown, status = 200, origin: string|null = null) {
+  const headers: Record<string,string> = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin'};
+  if (origin && allowedOrigin(origin)) headers['Access-Control-Allow-Origin'] = origin;
+  return new Response(JSON.stringify(body), {status,headers});
+}
+const clean = (v:unknown,max=120) => typeof v==='string' ? v.trim().slice(0,max) : '';
+const amount = (v:unknown) => {
+  const n=Number(v);return Number.isFinite(n)&&n>0&&n<100000000? Math.round(n*100)/100:NaN;
+};
+function safeInsert(table:Table, p:Record<string,unknown>) {
+  if (table==='appointments') {
+    const name=clean(p.name),phone=clean(p.phone,25),starts_at=clean(p.starts_at,40);
+    if(name.length<2 || !/^[0-9+ ()-]{10,25}$/.test(phone) || !timeRe.test(starts_at)) throw Error('Dados de agendamento inválidos');
+    return {name,phone,starts_at,status:'pending'};
+  }
+  if(table==='boleto_sellers'){
+    const name=clean(p.name);if(name.length<2)throw Error('Nome do vendedor inválido');
+    return {name};
+  }
+  if(table==='boleto_contracts'){
+    const patient_name=clean(p.patient_name),seller_id=clean(p.seller_id),total_amount=amount(p.total_amount),installments=Number(p.installments);
+    if(patient_name.length<2 || !uuidRe.test(seller_id) || !Number.isFinite(total_amount) || !Number.isInteger(installments)||installments<1||installments>72)throw Error('Contrato inválido');
+    const first_due=p.first_due?clean(p.first_due,10):null;
+    if(first_due && !dateRe.test(first_due))throw Error('Data de vencimento inválida');
+    return {patient_name,patient_phone:clean(p.patient_phone,25)||null,seller_id,total_amount,installments,first_due,notes:clean(p.notes,1000)||null,cost_base:2500,commission_rate:0.15};
+  }
+  if(table==='boleto_receipts'){
+    const contract_id=clean(p.contract_id),received_on=clean(p.received_on,10),v=amount(p.amount);
+    const installment_number=p.installment_number==null?null:Number(p.installment_number);
+    if(!uuidRe.test(contract_id)||!dateRe.test(received_on)||!Number.isFinite(v)|| (installment_number!==null&&(!Number.isInteger(installment_number)||installment_number<1||installment_number>72)))throw Error('Recebimento inválido');
+    return {contract_id,received_on,amount:v,installment_number,notes:clean(p.notes,250)||null};
+  }
+  if(table==='boleto_commission_payouts'){
+    const contract_id=clean(p.contract_id),paid_on=clean(p.paid_on,10),v=amount(p.amount);
+    if(!uuidRe.test(contract_id)||!dateRe.test(paid_on)||!Number.isFinite(v))throw Error('Repasse inválido');
+    return {contract_id,paid_on,amount:v,notes:clean(p.notes,250)||null};
+  }
+  throw Error('Tabela desconhecida');
+}
+async function checkFinancialLimit(table:Table, record:Record<string,unknown>) {
+  if(table!=='boleto_receipts'&&table!=='boleto_commission_payouts')return;
+  const contractId=record.contract_id as string;
+  const {data:contract,error:contractError}=await admin.from('boleto_contracts').select('total_amount').eq('id',contractId).single();
+  if(contractError||!contract)throw Error('Contrato não encontrado');
+  const total=Math.round(Number(contract.total_amount)*100);
+  const {data:rs,error:rError}=await admin.from('boleto_receipts').select('amount').eq('contract_id',contractId).is('voided_at',null);
+  if(rError)throw Error('Erro ao verificar recebimentos');
+  const collected=(rs||[]).reduce((n,r)=>n+Math.round(Number(r.amount)*100),0);
+  const cents=Math.round(Number(record.amount)*100);
+  if(table==='boleto_receipts'&&collected+cents>total)throw Error('Pagamento supera o saldo do contrato');
+  if(table==='boleto_commission_payouts') {
+    const {data:ps,error:pError}=await admin.from('boleto_commission_payouts').select('amount').eq('contract_id',contractId).is('voided_at',null);
+    if(pError)throw Error('Erro ao verificar repasses');
+    const paid=(ps||[]).reduce((n,p)=>n+Math.round(Number(p.amount)*100),0);
+    const unlocked=Math.min(Math.round(Math.max(total-250000,0)*.15),Math.round(Math.max(Math.min(collected,total)-250000,0)*.15));
+    if(paid+cents>unlocked)throw Error('Repasse supera a comissão liberada');
+  }
+}
+Deno.serve(async(req:Request)=>{
+ const origin=req.headers.get('Origin');
+ if(!allowedOrigin(origin))return json({error:'Origem não permitida'},403,origin);
+ if(req.method==='OPTIONS'){
+   return new Response(null,{status:204,headers:{
+     'Access-Control-Allow-Origin': origin ?? '*',
+     'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+     'Access-Control-Allow-Headers':'content-type, x-fibonacci-access',
+     'Access-Control-Max-Age':'3600',
+     'Vary':'Origin'
+   }});
+ }
+ if(req.method==='GET')return json({ok:true,service:'Fibonacci Shared API'},200,origin);
+ if(req.method!=='POST')return json({error:'Método não permitido'},405,origin);
+ const token=req.headers.get('x-fibonacci-access') ?? '';
+ if(token.length<32||token.length>200||!/^[a-zA-Z0-9_-]+$/.test(token))return json({error:'Link de acesso ausente ou inválido'},401,origin);
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+ const hash=Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const {data:keyRow,error:keyError}=await admin.from('fibonacci_shared_access').select('id,expires_at').eq('token_hash',hash).eq('active',true).maybeSingle();
+ if(keyError||!keyRow||keyRow.expires_at&&Date.parse(keyRow.expires_at)<=Date.now())return json({error:'Link de acesso inválido ou revogado'},401,origin);
+ let input:any;
+ try{const raw=await req.text();if(raw.length>18000)throw Error('Requisição grande');input=JSON.parse(raw)}catch{return json({error:'Requisição inválida'},400,origin)}
+ const table=input.table as Table,op=input.op;
+ if(!allowedTables.includes(table))return json({error:'Tabela não permitida'},400,origin);
+ try{
+   if(op==='select'){
+     const offset=Number(input.offset||0),limit=Number(input.limit||1000);
+     if(!Number.isInteger(offset)||offset<0||offset>100000||!Number.isInteger(limit)||limit<1||limit>1000)throw Error('Paginação inválida');
+     let query=admin.from(table).select('*').range(offset,offset+limit-1);
+     if(table==='appointments')query=query.order('starts_at',{ascending:true});
+     const {data,error}=await query;
+     if(error)throw Error('Falha ao carregar dados');
+     return json({data,error:null},200,origin);
+   }
+   if(op==='insert'){
+     if(!input.payload||typeof input.payload!=='object'||Array.isArray(input.payload))throw Error('Registro inválido');
+     const record=safeInsert(table,input.payload);
+     await checkFinancialLimit(table,record);
+     const {data,error}=await admin.from(table).insert(record).select('*').single();
+     if(error)throw Error(error.code==='23505'?'Registro já existe':error.code==='23514'?'Verifique os limites e horários':'Não foi possível salvar o registro');
+     return json({data,error:null},200,origin);
+   }
+   if(op==='update'){
+     const id=clean(input.id);
+     if(!uuidRe.test(id))throw Error('Registro inválido');
+     if(table==='appointments'){
+       const status=clean(input.payload?.status);
+       if(!['pending','confirmed','completed','cancelled'].includes(status))throw Error('Status inválido');
+       const {data,error}=await admin.from('appointments').update({status}).eq('id',id).select('*').maybeSingle();
+       if(error||!data)throw Error('Não foi possível alterar o agendamento');
+       return json({data,error:null},200,origin);
+     }
+     if(table==='boleto_receipts'){
+       if(!input.payload?.voided_at)throw Error('Apenas estorno é permitido');
+       const {data,error}=await admin.from('boleto_receipts').update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null).select('*').maybeSingle();
+       if(error||!data)throw Error('Não foi possível estornar recebimento');
+       return json({data,error:null},200,origin);
+     }
+     throw Error('Alteração não permitida');
+   }
+   throw Error('Operação não permitida');
+ } catch(e) {
+   return json({data:null,error:{message:e instanceof Error?e.message:'Erro inesperado'}},400,origin);
+ }
+});
