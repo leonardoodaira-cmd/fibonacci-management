@@ -83,7 +83,10 @@ Deno.serve(async(req:Request)=>{
      'Vary':'Origin'
    }});
  }
- if(req.method==='GET')return json({ok:true,service:'Fibonacci Shared API'},200,origin);
+ if(req.method==='GET'){
+   const {error}=await admin.from('fibonacci_shared_access').select('id').limit(1);
+   return json({ok:!error,service:'Fibonacci Shared API',database:!error},error?503:200,origin);
+ }
  if(req.method!=='POST')return json({error:'Método não permitido'},405,origin);
  const token=req.headers.get('x-fibonacci-access') ?? '';
  if(token.length<32||token.length>200||!/^[a-zA-Z0-9_-]+$/.test(token))return json({error:'Link de acesso ausente ou inválido'},401,origin);
