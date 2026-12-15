@@ -1,48 +1,9 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fibonacci Management</title><style> *{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#13233b;font:16px system-ui}header{background:#101e35;color:#d8b97e;padding:24px;letter-spacing:3px}main{max-width:1050px;margin:auto;padding:24px}section{background:white;padding:24px;border-radius:14px;margin:16px 0}input,select,button{font:inherit;padding:12px;border:1px solid #c8cbd0;border-radius:8px;margin:5px;max-width:100%}button{background:#13233b;color:white;cursor:pointer}a{color:inherit}label{display:block}article{border-bottom:1px solid #ddd;padding:12px;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap}#msg{white-space:pre-wrap}</style><header>FIBONACCI · MANAGEMENT</header><main><nav><a href="/">Portal interno</a> &nbsp; | &nbsp; <a href="/agendar">Agendar avaliação</a> &nbsp; | &nbsp; <a href="/agenda">Agenda visual (acesso livre)</a></nav><div id="app"></div><p id="msg" role="status"></p></main><script type="module">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fibonacci Management</title><style> *{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#13233b;font:16px system-ui}header{background:#101e35;color:#d8b97e;padding:24px;letter-spacing:3px}main{max-width:1050px;margin:auto;padding:24px}section{background:white;padding:24px;border-radius:14px;margin:16px 0}input,select,button{font:inherit;padding:12px;border:1px solid #c8cbd0;border-radius:8px;margin:5px;max-width:100%}button{background:#13233b;color:white;cursor:pointer}a{color:inherit}label{display:block}article{border-bottom:1px solid #ddd;padding:12px;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap}#msg{white-space:pre-wrap}</style><header>FIBONACCI · MANAGEMENT</header><main><nav><a href="/">Portal interno</a> &nbsp; | &nbsp; <a href="/painel">Agenda interna</a> &nbsp; | &nbsp; <a href="/financeiro">Boletos e comissões</a> &nbsp; | &nbsp; <a href="/agendar">Agendamento público</a></nav><div id="app"></div><p id="msg" role="status"></p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const db=createClient('https://utgnupyeeofnlwinlbgt.supabase.co','sb_publishable_tBnfZ__L7I1-RWHfLQ-4KA_Cmu9x7-2',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const app=document.querySelector('#app'),msg=document.querySelector('#msg');const say=t=>msg.textContent=t;const el=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x};const fields={appointments:[['name','Paciente'],['phone','Telefone'],['starts_at','Data e hora (Brasília)','datetime-local']],patients:[['name','Nome'],['phone','Telefone'],['email','E-mail','email']],tasks:[['title','Tarefa'],['assignee','Responsável'],['due_date','Prazo','date']],laboratory:[['title','Caso'],['due_date','Prazo','date']],finance:[['title','Descrição'],['amount','Valor','number'],['due_date','Vencimento','date']]};const labels={appointments:'Agenda',patients:'Pacientes',tasks:'Tarefas',laboratory:'Laboratório',finance:'Financeiro'};
 function formFor(table,publicMode=false){const f=document.createElement('form');for(const [k,l,type] of fields[table]){const label=el('label',l);const i=document.createElement('input');i.name=k;i.type=type||'text';i.required=k==='name'||k==='title'||k==='starts_at'||k==='phone'&&table==='appointments'||k==='amount';if(k==='starts_at')i.step=3600;if(k==='amount'){i.min=0;i.step=.01}label.append(i);f.append(label)}if(publicMode){const label=el('label','Autorizo o uso do meu nome e telefone para contato sobre esta solicitação.');const c=document.createElement('input');c.type='checkbox';c.required=true;label.prepend(c);f.append(label)}f.append(el('button',publicMode?'Solicitar avaliação':'Salvar'));f.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));for(const k in data)if(!data[k])delete data[k];if(data.starts_at)data.starts_at+=':00-03:00';if(data.amount)data.amount=Number(data.amount);const {error}=await db.from(table).insert(data);say(error?'Não foi possível salvar. Confira os dados e horários.':'Solicitação registrada com sucesso.');if(!error){f.reset();if(!publicMode)load(table)}};return f}
 async function load(table){app.replaceChildren();const nav=document.createElement('nav');for(const t of Object.keys(fields)){const b=el('button',labels[t]);b.onclick=()=>load(t);nav.append(b)}const out=el('button','Sair');out.onclick=async()=>{await db.auth.signOut();location.reload()};nav.append(out);app.append(nav);const s=document.createElement('section');s.append(el('h2',labels[table]),formFor(table));app.append(s);const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(100);if(error){say('Acesso indisponível.');return}for(const r of data){const a=document.createElement('article');a.append(el('strong',r.name||r.title),el('p',[r.phone,r.email,r.starts_at?new Date(r.starts_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):null,r.assignee,r.due_date,r.amount!=null?'R$ '+r.amount:null,r.status].filter(Boolean).join(' · ')));if(table==='appointments'){for(const status of ['confirmed','cancelled','completed']){const b=el('button',({confirmed:'Confirmar',cancelled:'Cancelar',completed:'Concluir'})[status]);b.onclick=async()=>{const {error}=await db.from(table).update({status}).eq('id',r.id);say(error?'Não foi possível alterar. Verifique conflito de horário.':'Atualizado.');load(table)};a.append(b)}const digits=r.phone.replace(/\D/g,'');const w=el('a',' WhatsApp');w.href='https://wa.me/'+(digits.length<=11?'55':'')+digits;w.target='_blank';w.rel='noopener noreferrer';a.append(w)}s.append(a)}}
-if(location.pathname==='/demo'){
-  const demoKey='fibonacci_demo_v1';
-  const initial={
-    appointments:[{name:'Paciente Exemplo',phone:'(11) 90000-0000',starts_at:'2027-01-12T10:00',status:'pending'}],
-    patients:[{name:'Paciente Demonstração',phone:'(11) 90000-0000',email:'exemplo@invalid.local'}],
-    tasks:[{title:'Conferir materiais',assignee:'Equipe',due_date:'2027-01-12'}],
-    laboratory:[{title:'Caso demonstrativo',due_date:'2027-01-14'}],
-    finance:[{title:'Lançamento fictício',amount:500,due_date:'2027-01-12'}]
-  };
-  let dataset;
-  try{dataset=JSON.parse(localStorage.getItem(demoKey))||structuredClone(initial)}catch{dataset=structuredClone(initial)}
-  function saveDemo(){try{localStorage.setItem(demoKey,JSON.stringify(dataset))}catch{}}
-  function demoView(table){
-    app.replaceChildren();
-    const banner=document.createElement('section');
-    banner.append(el('h1','Fibonacci Management · Demonstração'),el('p','ACESSO PÚBLICO DE TESTE · Somente dados fictícios. Os registros deste ambiente são armazenados apenas neste navegador e não são enviados à clínica.'));
-    app.append(banner);
-    const nav=document.createElement('nav');
-    for(const t of Object.keys(fields)){const b=el('button',labels[t]);b.onclick=()=>demoView(t);nav.append(b)}
-    const reset=el('button','Restaurar demonstração');reset.onclick=()=>{dataset=structuredClone(initial);saveDemo();demoView(table)};
-    nav.append(reset);app.append(nav);
-    const sec=document.createElement('section');
-    sec.append(el('h2',labels[table]));
-    const form=document.createElement('form');
-    for(const [k,l,type] of fields[table]){
-      const lab=el('label',l);const input=document.createElement('input');input.name=k;input.type=type||'text';input.required=k==='name'||k==='title'||k==='starts_at'||k==='phone'&&table==='appointments';lab.append(input);form.append(lab)
-    }
-    form.append(el('button','Salvar teste'));
-    form.onsubmit=e=>{e.preventDefault();const record=Object.fromEntries(new FormData(form));record.status=table==='appointments'?'pending':undefined;dataset[table].unshift(record);saveDemo();demoView(table);say('Registro de demonstração salvo neste navegador.')};
-    sec.append(form);
-    for(const record of dataset[table]){
-      const line=document.createElement('article');
-      line.append(el('strong',record.name||record.title),el('p',Object.entries(record).filter(([k,v])=>v!=null&&k!=='name'&&k!=='title').map(([k,v])=>String(v)).join(' · ')));
-      if(table==='appointments'){for(const st of ['confirmed','cancelled','completed']){const b=el('button',({confirmed:'Confirmar',cancelled:'Cancelar',completed:'Concluir'})[st]);b.onclick=()=>{record.status=st;saveDemo();demoView(table)};line.append(b)}}
-      sec.append(line)
-    }
-    app.append(sec);
-  }
-  demoView('appointments');
-}else if(location.pathname==='/agendar'){app.append(el('h1','Agende sua avaliação'),el('p','Segunda a sábado, 09h às 03h do dia seguinte. Horários sujeitos à confirmação. Informe a data real do atendimento.'),formFor('appointments',true))}else{
+if(location.pathname==='/agendar'){app.append(el('h1','Agende sua avaliação'),el('p','Segunda a sábado, 09h às 03h do dia seguinte. Horários sujeitos à confirmação. Informe a data real do atendimento.'),formFor('appointments',true))}else{
   async function enter(){
     const {data:{session},error:sessionError}=await db.auth.getSession();
     if(sessionError||!session)return false;
