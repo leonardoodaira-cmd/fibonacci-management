@@ -5,16 +5,16 @@
       "destination": "/agendar.html"
     },
     {
-      "source": "/demo",
-      "destination": "/agenda.html"
-    },
-    {
       "source": "/agenda",
       "destination": "/agenda.html"
     },
     {
       "source": "/painel",
       "destination": "/agenda.html"
+    },
+    {
+      "source": "/financeiro",
+      "destination": "/financeiro.html"
     }
   ],
   "headers": [
@@ -34,6 +34,13 @@
           "value": "no-referrer"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/demo",
+      "destination": "/painel",
+      "permanent": true
     }
   ]
 }
