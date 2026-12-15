@@ -4,10 +4,16 @@ const ENDPOINT='https://utgnupyeeofnlwinlbgt.supabase.co/functions/v1/fibonacci-
 const STORE='fib_shared_access_session_v1';
 const keyFromUrl=new URLSearchParams(location.hash.slice(1)).get('acesso')||'';
 let key=keyFromUrl;
-try{
- if(keyFromUrl)sessionStorage.setItem(STORE,keyFromUrl);
- else key=sessionStorage.getItem(STORE)||'';
-}catch{}
+try {
+ if(keyFromUrl) {
+   sessionStorage.setItem(STORE,keyFromUrl);
+   localStorage.setItem(STORE,keyFromUrl);
+ } else {
+   key=sessionStorage.getItem(STORE)||localStorage.getItem(STORE)||'';
+ }
+} catch {
+ try {if(!keyFromUrl)key=sessionStorage.getItem(STORE)||'';}catch{}
+}
 if(!/^[A-Za-z0-9_-]{32,200}$/.test(key))key='';
 window.fibonacciHasAccess=Boolean(key);
 window.fibonacciCurrentKey=()=>key;
