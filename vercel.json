@@ -5,16 +5,28 @@
       "destination": "/agendar.html"
     },
     {
+      "source": "/financeiro",
+      "destination": "/financeiro-aberto.html"
+    },
+    {
       "source": "/agenda",
-      "destination": "/agenda.html"
+      "destination": "/agenda-aberta.html"
     },
     {
       "source": "/painel",
+      "destination": "/agenda-aberta.html"
+    },
+    {
+      "source": "/financeiro-interno",
+      "destination": "/financeiro.html"
+    },
+    {
+      "source": "/agenda-interna",
       "destination": "/agenda.html"
     },
     {
-      "source": "/financeiro",
-      "destination": "/financeiro.html"
+      "source": "/entrar",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -38,8 +50,13 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
       "source": "/demo",
-      "destination": "/painel",
+      "destination": "/agenda",
       "permanent": true
     }
   ]
