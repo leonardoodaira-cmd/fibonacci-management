@@ -9,7 +9,7 @@ if(location.pathname==='/agendar'){app.append(el('h1','Agende sua avaliação'),
     if(sessionError||!session)return false;
     const {data:staff,error:staffError}=await db.from('staff').select('role').eq('user_id',session.user.id).maybeSingle();
     if(staffError||!staff){await db.auth.signOut();say('Seu e-mail não está autorizado para acessar a gestão.');return false}
-    say('');location.replace('/painel');return true;
+    say('');location.replace('/agenda-interna');return true;
   }
   if(!await enter()){
     const panel=document.createElement('section');
