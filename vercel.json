@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/agendar",
-      "destination": "/index.html"
+      "destination": "/agendar.html"
     },
     {
       "source": "/demo",
