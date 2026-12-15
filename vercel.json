@@ -3,6 +3,10 @@
     {
       "source": "/agendar",
       "destination": "/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/index.html"
     }
   ],
   "headers": [
