@@ -168,12 +168,13 @@ function renderUpcoming(){
  }
 }
 function openCreate(d=date,t='09:00'){
+ if(Number(t.slice(0,2))<3)d=addDays(d,1);
  $('appointment-form').reset();$('appointment-form').elements.date.value=d;$('appointment-form').elements.time.value=t;$('form-message').textContent='';
  $('appointment-dialog').showModal()
 }
 function validSlot(d,t){
  const hour=Number(t.slice(0,2)),day=weekdayIdx(d);
- return (day>=1&&day<=6&&hour>=9)||(hour<=2&&day!==1&&day!==0);
+ return (day>=1&&day<=6&&hour>=9)||(hour<=2&&day!==1);
 }
 function openDetails(e){
  selected=e;$('detail-title').textContent=e.name;
@@ -238,7 +239,7 @@ $('appointment-form').onsubmit=async ev=>{
  submit.disabled=false;$('appointment-dialog').close();setDate(d);message('Agendamento incluído como pendente de confirmação.')
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
-for(const t of slots)$('form-time').append(node('option',t)).value=t;
+for(const t of slots){const option=node('option',t);option.value=t;$('form-time').append(option)}
 $('prev').onclick=()=>setDate(addDays(date,view==='week'?-7:-1));
 $('next').onclick=()=>setDate(addDays(date,view==='week'?7:1));
 $('today').onclick=()=>setDate(today());
