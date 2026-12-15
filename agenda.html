@@ -35,7 +35,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 26
     <button id="nav-summary"><span class="ico">◫</span> Visão geral</button>
     <button id="nav-agenda" class="active"><span class="ico">▦</span> Agenda <span class="num" id="nav-pending">0</span></button>
     <button id="nav-pending-button"><span class="ico">◷</span> Solicitações</button>
-    <a href="/financeiro"><span class="ico">▤</span> Financeiro e boletos</a>
+    <a href="/financeiro-interno"><span class="ico">▤</span> Financeiro e boletos</a>
     <a href="/agendar" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span> Agendamento online</a>
   </nav>
   <div class="spacer"></div>
@@ -207,7 +207,7 @@ function showAccessRequired(){
  const s=node('section',undefined,'panel');s.style.padding='38px';s.style.maxWidth='600px';s.style.margin='70px auto';
  s.append(node('div','ACESSO DA EQUIPE','eyebrow'),node('h1','Agenda protegida'));
  s.append(node('p','Para visualizar agendamentos reais, é necessário entrar com o e-mail autorizado da clínica. O acesso público fica restrito à demonstração e ao agendamento de pacientes.','muted'));
- const a=node('a','Entrar com e-mail','btn primary');a.href='/';s.append(a);content.append(s)
+ const a=node('a','Entrar com e-mail','btn primary');a.href='/entrar';s.append(a);content.append(s)
 }
 $('new-appointment').onclick=()=>openCreate();
 $('appointment-form').onsubmit=async ev=>{
