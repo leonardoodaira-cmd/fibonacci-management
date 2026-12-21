@@ -66,7 +66,9 @@ function safeInsert(table:Table, p:Record<string,unknown>) {
        (next_date&&!dateRe.test(next_date))||
        !['PAGO','AGUARDANDO','DEVENDO','REGULAR','ATRASADO','COBRANÇA JUDICIAL'].includes(payment_status))
        throw Error('Confira os dados da planilha de pagamentos');
-    return {patient_name,contracted_amount:Math.round(v*100)/100,
+    const collection_stage=clean(p.collection_stage,40)||'AUTOMATICO';
+    if(!['AUTOMATICO','JURIDICO_NEGATIVADO'].includes(collection_stage))throw Error('Classificação de cobrança inválida');
+    return {patient_name,collection_stage,contracted_amount:Math.round(v*100)/100,
       paid_amount:paid===null?null:Math.round(paid*100)/100,
       reported_balance:reported===null?null:Math.round(reported*100)/100,
       next_collection_date:next_date,payment_status,notes:clean(p.notes,3000)||null};
@@ -199,7 +201,7 @@ Deno.serve(async(req:Request)=>{
        const p=input.payload;
        if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Alteração inválida');
        const keys=Object.keys(p);
-       if(!keys.length||keys.some(k=>!['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','notes'].includes(k)))
+       if(!keys.length||keys.some(k=>!['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','notes','collection_stage'].includes(k)))
          throw Error('Campos de alteração inválidos');
        const {data:old,error:oldErr}=await admin.from('fibonacci_payment_sheet').select('*').eq('id',id).maybeSingle();
        if(oldErr||!old)throw Error('Registro não encontrado');
