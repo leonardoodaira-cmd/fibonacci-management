@@ -211,9 +211,42 @@ Deno.serve(async(req:Request)=>{
        return json({data,error:null},200,origin);
      }
      if(table==='fibonacci_payment_sheet_receipts'){
-       if(!input.payload?.voided_at)throw Error('Apenas estorno é permitido');
-       const {data,error}=await admin.from('fibonacci_payment_sheet_receipts').update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null).select('*').maybeSingle();
-       if(error||!data)throw Error('Não foi possível estornar recebimento');
+       const payload=input.payload;
+       if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Alteração de pagamento inválida');
+       const keys=Object.keys(payload);
+       if(!keys.length||keys.some(k=>!['voided_at','amount','received_on','notes'].includes(k)))
+         throw Error('Campos de pagamento inválidos');
+       const {data:previous,error:previousError}=await admin.from('fibonacci_payment_sheet_receipts')
+         .select('id,sheet_id,amount,received_on,notes,voided_at').eq('id',id).maybeSingle();
+       if(previousError||!previous)throw Error('Recebimento não encontrado');
+       if(previous.voided_at)throw Error('Recebimento já estornado');
+       if('voided_at' in payload){
+         if(keys.length!==1||!payload.voided_at)throw Error('Para estornar, use somente o campo de estorno');
+         const {data,error}=await admin.from('fibonacci_payment_sheet_receipts')
+           .update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null).select('*').maybeSingle();
+         if(error||!data)throw Error('Não foi possível estornar recebimento');
+         return json({data,error:null},200,origin);
+       }
+       const received_on=Object.hasOwn(payload,'received_on')?clean(payload.received_on,10):previous.received_on;
+       const newAmount=Object.hasOwn(payload,'amount')?amount(payload.amount):Number(previous.amount);
+       const notes=Object.hasOwn(payload,'notes')?clean(payload.notes,250)||null:previous.notes;
+       if(!dateRe.test(received_on)||!Number.isFinite(Date.parse(received_on+'T12:00:00Z'))||!Number.isFinite(newAmount))
+         throw Error('Confira a data e o valor do recebimento');
+       const {data:contract,error:contractError}=await admin.from('fibonacci_payment_sheet')
+         .select('contracted_amount,paid_amount').eq('id',previous.sheet_id).maybeSingle();
+       if(contractError||!contract)throw Error('Registro do paciente não encontrado');
+       const {data:other,error:othersError}=await admin.from('fibonacci_payment_sheet_receipts')
+         .select('id,amount').eq('sheet_id',previous.sheet_id).is('voided_at',null);
+       if(othersError)throw Error('Não foi possível verificar pagamentos existentes');
+       const paidInOthers=(other||[]).filter(r=>r.id!==id)
+         .reduce((sum,r)=>sum+Math.round(Number(r.amount)*100),0);
+       const historicalCents=Math.round(Number(contract.paid_amount||0)*100);
+       const contractedCents=Math.round(Number(contract.contracted_amount)*100);
+       if(historicalCents+paidInOthers+Math.round(newAmount*100)>contractedCents)
+         throw Error('Este valor supera o saldo do paciente');
+       const {data,error}=await admin.from('fibonacci_payment_sheet_receipts')
+         .update({amount:newAmount,received_on,notes}).eq('id',id).is('voided_at',null).select('*').maybeSingle();
+       if(error||!data)throw Error('Não foi possível corrigir este recebimento');
        return json({data,error:null},200,origin);
      }
      if(table==='boleto_receipts'){
