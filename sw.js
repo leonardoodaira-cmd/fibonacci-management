@@ -1,6 +1,6 @@
 /* Fibonacci Management PWA – application shell only. Clinical records are never cached. */
-const CACHE='fib-pwa-shell-2026-12-v1';
-const STATIC=['/manifest.webmanifest','/install.js','/shared-client.js','/offline.html','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
+const CACHE='fib-pwa-shell-2026-12-v2';
+const STATIC=['/manifest.webmanifest','/install.js','/offline.html','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()));
 });
