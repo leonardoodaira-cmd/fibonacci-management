@@ -1,32 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/agendar",
-      "destination": "/agendar.html"
+      "source": "/agenda",
+      "destination": "/agenda-aberta.html"
+    },
+    {
+      "source": "/painel",
+      "destination": "/agenda-aberta.html"
     },
     {
       "source": "/financeiro",
       "destination": "/financeiro-aberto.html"
-    },
-    {
-      "source": "/agenda",
-      "destination": "/agenda-publica.html"
-    },
-    {
-      "source": "/painel",
-      "destination": "/agenda-publica.html"
-    },
-    {
-      "source": "/financeiro-interno",
-      "destination": "/financeiro.html"
-    },
-    {
-      "source": "/agenda-interna",
-      "destination": "/agenda.html"
-    },
-    {
-      "source": "/entrar",
-      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -44,6 +28,10 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
         }
       ]
     },
@@ -77,8 +65,48 @@
       "permanent": false
     },
     {
-      "source": "/agenda-aberta.html",
+      "source": "/agendar",
       "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/agendar.html",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/agenda-publica.html",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/agenda.html",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/agenda-interna",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/entrar",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
+      "source": "/financeiro-interno",
+      "destination": "/financeiro",
+      "permanent": false
+    },
+    {
+      "source": "/financeiro.html",
+      "destination": "/financeiro",
       "permanent": false
     },
     {
