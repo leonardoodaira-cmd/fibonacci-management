@@ -77,6 +77,11 @@
       "permanent": false
     },
     {
+      "source": "/agenda-aberta.html",
+      "destination": "/agenda",
+      "permanent": false
+    },
+    {
       "source": "/demo",
       "destination": "/agenda",
       "permanent": true
