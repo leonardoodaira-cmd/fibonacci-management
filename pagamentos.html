@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha de pagamentos | Fibonacci Management</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#14243d;--dark:#0d1b2f;--gold:#c5a46b;--ink:#22324b;--muted:#7d899b;--border:#e6eaf0;--bg:#f5f7fa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.shell{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--dark);color:#dce4f2;padding:26px 18px;display:flex;flex-direction:column;gap:23px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px 20px;border-bottom:1px solid #ffffff16}.mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid #c5a46baa;border-radius:12px;color:var(--gold);font:23px Georgia,serif}.brand b{display:block;font:16px Georgia,serif;letter-spacing:2px}.brand small{display:block;color:var(--gold);letter-spacing:2.5px;font-size:9px}
+.side-title{font-size:10px;letter-spacing:2px;color:#8c9aae;margin:0 12px}.nav{display:flex;flex-direction:column;gap:6px}.nav a{padding:12px;border-radius:9px;display:flex;align-items:center;gap:12px;color:#adbacd}.nav a:hover{background:#ffffff10;color:white}.nav a.active{color:white;background:#ffffff18;box-shadow:inset 3px 0 0 var(--gold)}.sidefoot{font-size:12px;color:#97a4b7;margin-top:auto;border-top:1px solid #ffffff20;padding:16px 8px 0}
+.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:12px}.crumb{color:#8290a0;font-size:13px}.crumb strong{color:var(--ink)}.pill{display:inline-flex;padding:5px 10px;border-radius:40px;background:#edf6ef;color:#40825c;font-size:11px;font-weight:700}
+.content{max-width:1690px;margin:auto;padding:34px}.eyebrow{font-size:11px;letter-spacing:2.2px;color:#ac8b57;font-weight:800}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.head h1{font-size:31px;letter-spacing:-1px;line-height:1.2;margin:7px 0 5px}.sub{color:var(--muted);margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#fff;border:1px solid var(--border);border-radius:9px;color:var(--ink);padding:10px 14px;font-weight:670;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#f7f9fb}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.primary:hover{background:#233a5a}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{font-size:12px;color:#725c32;background:#fff9ee;border:1px solid #eee1c6;border-radius:10px;padding:12px 16px;margin-bottom:19px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:13px;margin-bottom:20px}.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:16px 18px}.stat .label{font-size:11px;color:var(--muted)}.stat .value{font-size:23px;letter-spacing:-.6px;font-weight:750;margin-top:8px;white-space:nowrap}.stat .detail{font-size:10px;color:#9da7b7;margin-top:5px}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;margin:0 0 20px;overflow:hidden;box-shadow:0 9px 30px #1f304408}.panelhead{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}.panelhead h2{font-size:17px;margin:0}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--border);background:#fff;border-radius:9px;padding:10px 12px;color:var(--ink)}.filters input{min-width:210px}.tablewrap{overflow:auto;max-height:70vh}.ledger{min-width:1350px;width:100%;border-collapse:collapse;font-size:12px}.ledger th{position:sticky;top:0;z-index:2;background:#f7f9fc;text-align:left;color:#66768d;padding:13px 10px;white-space:nowrap;font-size:11px;border-bottom:1px solid var(--border)}.ledger td{padding:12px 10px;border-bottom:1px solid #edf0f5;vertical-align:middle}.ledger tbody tr:hover{background:#fafbfe}.ledger .name{font-weight:750;font-size:13px;min-width:130px}.ledger td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ledger .note{max-width:230px;min-width:130px;white-space:normal;color:#6e7b90}.ledger .buttons{display:flex;gap:5px}.status{padding:4px 8px;display:inline-block;border-radius:50px;background:#f4ead9;color:#8b6729;font-weight:680;font-size:11px;white-space:nowrap}.status.paid{background:#e4f3ea;color:#3d8160}.status.due{background:#fce9e7;color:#a64f48}.warning{display:block;color:#ae6045;font-weight:700;font-size:10px;margin-top:4px}.muted{color:#8c98a9}.empty{text-align:center;padding:30px;color:var(--muted)}.foot{padding:15px 19px;color:#8491a4;font-size:11px;border-top:1px solid var(--border)}
+.templates{padding:19px 20px}.templates details{border:1px solid var(--border);border-radius:10px;margin:9px 0;padding:12px 14px}.templates summary{cursor:pointer;font-weight:700}.templates pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 inherit;color:#506075;background:#fafbfc;border-radius:8px;padding:14px}.templates .btn{margin-top:2px}
+.msg{min-height:24px;color:#826735;font-size:12px;padding:0 1px;margin:8px 0}dialog{border:1px solid var(--border);padding:0;border-radius:15px;width:min(570px,calc(100% - 24px));max-height:90vh;box-shadow:0 24px 80px #1020393c}dialog::backdrop{background:#0d1b2f99}dialog header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:22px 25px;border-bottom:1px solid var(--border)}dialog h2{margin:4px 0 0;font-size:21px}dialog .body{padding:20px 25px;overflow:auto;max-height:65vh}dialog footer{border-top:1px solid var(--border);padding:16px 25px;display:flex;justify-content:flex-end;gap:8px}dialog .close{background:none;border:0;font-size:25px;color:#8190a4}dialog label{display:block;font-size:12px;font-weight:700;color:#52627c;margin:0 0 12px}dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:5px;border-radius:9px;border:1px solid #d9e1e9;padding:11px 12px;color:var(--ink);background:#fff}dialog textarea{resize:vertical;min-height:80px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.history{max-height:240px;overflow:auto;margin-top:10px}.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}.entry small{display:block;color:var(--muted)}.danger{color:#a94c47}.helper{font-size:12px;color:var(--muted)}.hide{display:none!important}
+@media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:730px){.shell{display:block}.sidebar{padding:12px 13px;gap:9px}.brand{padding-bottom:8px}.side-title,.sidefoot{display:none}.nav{flex-direction:row;overflow:auto}.nav a{white-space:nowrap;font-size:12px;padding:8px 9px}.top{height:auto;padding:12px 17px}.content{padding:23px 12px}.head h1{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat .value{font-size:20px}.panelhead{padding:13px}.filters{width:100%}.filters input,.filters select{flex:1;min-width:120px}.two{grid-template-columns:1fr}}
+</style></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark">F</div><div><b>FIBONACCI</b><small>MANAGEMENT</small></div></div>
+<div class="side-title">GESTÃO DA CLÍNICA</div>
+<nav class="nav"><a href="/agenda">▦ Agenda da equipe</a><a href="/financeiro">▤ Financeiro e boletos</a><a class="active" href="/pagamentos">≡ Planilha de pagamentos</a></nav>
+<div class="sidefoot">Dados sincronizados na nuvem.<p>Somente compartilhe o endereço operacional com a equipe.</p>Fibonacci Ateliê Dental</div></aside>
+<main class="main"><div class="top"><div class="crumb">Fibonacci › Gestão › <strong>Planilha de pagamentos</strong></div><span class="pill">ACESSO POR LINK</span></div>
+<div class="content"><div class="head"><div><div class="eyebrow">CONTROLE FINANCEIRO · EXCEL IMPORTADO</div><h1>Planilha de pagamentos</h1><p class="sub">Cobranças, pagamentos, saldos, próximas datas e observações dos pacientes.</p></div>
+<div class="actions"><button class="btn" id="reload">↻ Atualizar</button><button class="btn" id="download">↓ Exportar CSV</button><button class="btn primary" id="add">＋ Novo registro</button></div></div>
+<div class="notice"><strong>Importação histórica:</strong> valores e situações foram preservados como estavam no Excel. O saldo informado e o saldo calculado são exibidos separadamente. Novos recebimentos são registrados em histórico próprio, sem modificar os números originais. Qualquer pessoa com o link pode editar esta planilha.</div>
+<section class="stats">
+<div class="stat"><div class="label">Total contratado</div><div class="value" id="sum-total">—</div><div class="detail">Valores cadastrados na planilha</div></div>
+<div class="stat"><div class="label">Total recebido</div><div class="value" id="sum-paid">—</div><div class="detail">Excel + novos recebimentos</div></div>
+<div class="stat"><div class="label">Saldo calculado</div><div class="value" id="sum-balance">—</div><div class="detail">Contratado menos recebido</div></div>
+<div class="stat"><div class="label">Cobranças vencidas</div><div class="value" id="sum-overdue">—</div><div class="detail">Pelo próximo vencimento registrado</div></div>
+<div class="stat"><div class="label">Divergências Excel</div><div class="value" id="sum-diff">—</div><div class="detail">Saldo informado ≠ calculado</div></div>
+</section>
+<section class="panel"><div class="panelhead"><div><h2>Pagamentos e cobranças</h2><p id="row-count">Carregando registros...</p></div>
+<div class="filters"><input id="search" type="search" aria-label="Buscar paciente" placeholder="Buscar paciente ou observação">
+<select id="filter" aria-label="Filtrar registros"><option value="all">Todos os registros</option><option value="due">Com saldo</option><option value="late">Cobrança vencida</option><option value="diff">Com divergência</option><option value="PAGO">Situação: PAGO</option><option value="AGUARDANDO">Situação: AGUARDANDO</option><option value="DEVENDO">Situação: DEVENDO</option></select></div></div>
+<div class="tablewrap"><table class="ledger"><thead><tr><th>Próxima cobrança</th><th>Paciente</th><th>Valor contratado</th><th>Pago no Excel</th><th>Recebimentos novos</th><th>Total recebido</th><th>Saldo do Excel</th><th>Saldo calculado</th><th>Situação</th><th>Anotações</th><th>Ações</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="empty">Carregando dados...</td></tr></tbody></table></div>
+<div class="foot">O saldo calculado usa os pagamentos registrados. O saldo informado no Excel permanece destacado para conferência. Novos lançamentos não alteram automaticamente o campo de situação original.</div></section>
+<section class="panel"><div class="panelhead"><div><h2>Modelos de cobrança do Excel</h2><p>Mensagens originais da aba “Devedores”, disponíveis para consulta e cópia.</p></div></div><div class="templates" id="templates"></div></section>
+<p class="msg" id="message" role="status"></p>
+</div></main></div>
+<dialog id="edit-dialog"><form id="edit-form"><header><div><div class="eyebrow">PLANILHA DE PAGAMENTOS</div><h2 id="edit-title">Cadastrar registro</h2></div><button class="close" type="button" data-close aria-label="Fechar">×</button></header>
+<div class="body"><label>Paciente<input name="patient_name" required maxlength="120" placeholder="Nome do paciente"></label>
+<div class="two"><label>Próxima cobrança<input type="date" name="next_collection_date"></label>
+<label>Situação<select name="payment_status"><option>PAGO</option><option selected>AGUARDANDO</option><option>DEVENDO</option><option>REGULAR</option><option>ATRASADO</option><option value="COBRANÇA JUDICIAL">COBRANÇA JUDICIAL</option></select></label></div>
+<div class="two"><label>Valor contratado (R$)<input type="number" name="contracted_amount" min="0" max="99999999" step=".01" required></label>
+<label>Valor pago no histórico (R$)<input type="number" name="paid_amount" min="0" max="99999999" step=".01" placeholder="Não informado"></label></div>
+<label>Saldo informado na planilha original (R$)<input type="number" name="reported_balance" min="0" max="99999999" step=".01" placeholder="Não informado"></label>
+<label>Anotações<textarea name="notes" maxlength="3000" placeholder="Condições de pagamento, parcelas, observações"></textarea></label>
+<p class="helper">Recebimentos novos devem ser lançados pelo botão “Receber”, para manter o histórico. Editar os valores originais não apaga lançamentos anteriores.</p><p class="msg" id="edit-message"></p></div>
+<footer><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary" id="edit-save">Salvar registro</button></footer></form></dialog>
+<dialog id="receipt-dialog"><header><div><div class="eyebrow">REGISTRO DE RECEBIMENTO</div><h2 id="receipt-title">Pagamento</h2></div><button class="close" type="button" data-close aria-label="Fechar">×</button></header>
+<div class="body"><p class="helper" id="receipt-summary"></p><form id="receipt-form"><div class="two">
+<label>Valor recebido (R$)<input type="number" name="amount" min=".01" step=".01" required></label>
+<label>Data do recebimento<input type="date" name="received_on" required></label></div>
+<label>Observação<input name="notes" maxlength="250" placeholder="Pix, boleto, parcela..."></label>
+<button class="btn primary" type="submit" id="receipt-save">Registrar recebimento</button><p class="msg" id="receipt-message"></p></form>
+<h3 style="font-size:14px;margin:22px 0 6px">Histórico de lançamentos novos</h3><div class="history" id="history"></div></div>
+<footer><button type="button" class="btn" data-close>Fechar</button></footer></dialog>
+<script src="/shared-client.js"></script><script defer src="/install.js"></script>
+<script>
+(function(){
+'use strict';
+const db=window.fibonacciDB;
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const money=v=>fmt.format(Number(v)||0);
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const fmtDate=v=>v?String(v).slice(0,10).split('-').reverse().join('/'):'—';
+const round=v=>Math.round((Number(v)||0)*100)/100;
+const element=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined&&txt!==null)e.textContent=String(txt);if(cls)e.className=cls;return e};
+const msg=t=>$('message').textContent=t;
+const allowedStatuses=['PAGO','AGUARDANDO','DEVENDO','REGULAR','ATRASADO','COBRANÇA JUDICIAL'];
+let records=[],receipts=[],search='',filter='all',selected=null,editId=null,loaded=false;
+const activePayments=id=>receipts.filter(x=>x.sheet_id===id&&!x.voided_at);
+const newMoney=r=>round(activePayments(r.id).reduce((a,x)=>a+Number(x.amount),0));
+const totalPaid=r=>round((Number(r.paid_amount)||0)+newMoney(r));
+const computedBalance=r=>round(Number(r.contracted_amount)-totalPaid(r));
+const excelBalance=r=>r.reported_balance==null?null:round(Number(r.reported_balance)-newMoney(r));
+const divergent=r=>r.reported_balance!=null&&r.paid_amount!=null&&Math.abs(Number(r.contracted_amount)-Number(r.paid_amount)-Number(r.reported_balance))>0.009;
+const overdue=r=>Boolean(r.next_collection_date&&r.next_collection_date<today()&&computedBalance(r)>0.009);
+function visible(){
+ return records.filter(r=>{
+  const hit=!search||(r.patient_name+' '+(r.notes||'')).toLocaleLowerCase('pt-BR').includes(search);
+  const yes=filter==='all'||filter==='due'&&computedBalance(r)>.009||
+  filter==='late'&&overdue(r)||filter==='diff'&&divergent(r)||filter===r.payment_status;
+  return hit&&yes;
+ }).sort((a,b)=>(a.next_collection_date||'9999').localeCompare(b.next_collection_date||'9999')||a.patient_name.localeCompare(b.patient_name,'pt-BR'));
+}
+function updateSummary(){
+ const sum=field=>round(records.reduce((a,r)=>a+field(r),0));
+ $('sum-total').textContent=money(sum(r=>Number(r.contracted_amount)));
+ $('sum-paid').textContent=money(sum(totalPaid));
+ $('sum-balance').textContent=money(sum(computedBalance));
+ $('sum-overdue').textContent=String(records.filter(overdue).length);
+ $('sum-diff').textContent=String(records.filter(divergent).length);
+}
+function addTextCell(tr,v,cls){
+ const td=element('td',v,cls);tr.append(td);return td;
+}
+function rowButton(label,cb,primary){
+ const b=element('button',label,'btn small'+(primary?' primary':''));b.type='button';b.onclick=cb;return b;
+}
+function render(){
+ updateSummary();
+ const list=visible();
+ $('row-count').textContent=list.length+' registro(s) exibidos · '+records.length+' registro(s) totais';
+ const root=$('rows');root.replaceChildren();
+ if(!list.length){const tr=element('tr');const cell=element('td','Nenhum registro encontrado.','empty');cell.colSpan=11;tr.append(cell);root.append(tr);return;}
+ for(const r of list){
+  const tr=element('tr');
+  const d=addTextCell(tr,fmtDate(r.next_collection_date));
+  if(overdue(r)){d.append(element('small','Cobrança vencida','warning'));}
+  const n=addTextCell(tr,r.patient_name,'name');
+  if(r.source_row)n.append(element('small','Excel · linha '+r.source_row,'muted'));
+  addTextCell(tr,money(r.contracted_amount),'num');
+  addTextCell(tr,r.paid_amount==null?'—':money(r.paid_amount),'num');
+  addTextCell(tr,money(newMoney(r)),'num');
+  addTextCell(tr,money(totalPaid(r)),'num');
+  addTextCell(tr,excelBalance(r)==null?'—':money(excelBalance(r)),'num');
+  const calculated=addTextCell(tr,money(computedBalance(r)),'num');
+  if(divergent(r))calculated.append(element('small','Divergente do Excel','warning'));
+  const st=addTextCell(tr);
+  st.append(element('span',r.payment_status||'AGUARDANDO','status '+(r.payment_status==='PAGO'?'paid':r.payment_status==='DEVENDO'?'due':'')));
+  addTextCell(tr,r.notes||'—','note');
+  const td=addTextCell(tr,null);const buttons=element('div',null,'buttons');
+  buttons.append(rowButton('Receber',()=>openReceipt(r),true),rowButton('Editar',()=>openEdit(r),false));
+  td.append(buttons);root.append(tr);
+ }
+}
+async function getAll(table){
+ const output=[];
+ for(let offset=0;offset<5000;offset+=1000){
+  const res=await db.from(table).select('*').range(offset,offset+999);
+  if(res.error)throw new Error(res.error.message||'Erro de consulta');
+  output.push(...(res.data||[]));
+  if((res.data||[]).length<1000)break;
+ }
+ return output;
+}
+async function refresh(){
+ try{
+   const data=await Promise.all([getAll('fibonacci_payment_sheet'),getAll('fibonacci_payment_sheet_receipts')]);
+   records=data[0];receipts=data[1];loaded=true;render();msg('Dados financeiros atualizados na nuvem.');
+ }catch(e){msg('Não foi possível consultar a planilha. '+(e.message||'Confira a conexão.'));}
+}
+function openEdit(r){
+ editId=r?r.id:null;
+ const f=$('edit-form');f.reset();
+ $('edit-title').textContent=r?'Editar pagamento · '+r.patient_name:'Novo registro na planilha';
+ if(r){
+  for(const key of ['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','notes']){
+   f.elements[key].value=r[key]==null?'':String(r[key]);
+  }
+ }
+ $('edit-message').textContent='';
+ $('edit-dialog').showModal();
+}
+$('edit-form').onsubmit=async event=>{
+ event.preventDefault();
+ const b=$('edit-save'),f=event.currentTarget,raw=Object.fromEntries(new FormData(f));
+ const patient_name=String(raw.patient_name||'').trim();
+ const total=Number(raw.contracted_amount);
+ const paid=raw.paid_amount===''?null:Number(raw.paid_amount);
+ const balance=raw.reported_balance===''?null:Number(raw.reported_balance);
+ const status=raw.payment_status;
+ if(patient_name.length<2||!Number.isFinite(total)||total<0||
+   (paid!==null&&(!Number.isFinite(paid)||paid<0))||
+   (balance!==null&&(!Number.isFinite(balance)||balance<0))||!allowedStatuses.includes(status)){
+   $('edit-message').textContent='Confira nome, valores e situação.';return;
+ }
+ const payload={patient_name,contracted_amount:total,paid_amount:paid,reported_balance:balance,
+    next_collection_date:raw.next_collection_date||null,payment_status:status,notes:raw.notes||null};
+ b.disabled=true;$('edit-message').textContent='';
+ try{
+  const q=editId?db.from('fibonacci_payment_sheet').update(payload).eq('id',editId):
+    db.from('fibonacci_payment_sheet').insert(payload);
+  const res=await q.select('id').maybeSingle();
+  if(res.error)throw new Error(res.error.message||'Não foi possível salvar.');
+  $('edit-dialog').close();await refresh();msg(editId?'Registro atualizado.':'Registro cadastrado.');
+ }catch(e){$('edit-message').textContent=e.message||'Falha ao salvar.';}finally{b.disabled=false;}
+};
+function openReceipt(r){
+ selected=r.id;
+ $('receipt-title').textContent='Recebimentos · '+r.patient_name;
+ $('receipt-summary').textContent='Valor contratado: '+money(r.contracted_amount)+' · Recebido até agora: '+money(totalPaid(r))+' · Saldo calculado: '+money(computedBalance(r))+'.';
+ $('receipt-form').reset();$('receipt-form').elements.received_on.value=today();
+ $('receipt-form').elements.amount.max=Math.max(0,computedBalance(r)).toFixed(2);
+ $('receipt-message').textContent='';renderHistory();
+ $('receipt-dialog').showModal();
+}
+function renderHistory(){
+ const root=$('history');root.replaceChildren();
+ const lines=receipts.filter(r=>r.sheet_id===selected).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+ if(!lines.length){root.append(element('p','Nenhum recebimento novo foi lançado após a importação.','helper'));return}
+ for(const r of lines){
+  const item=element('div',null,'entry');
+  const left=element('div');left.append(element('strong',money(r.amount)),element('small',fmtDate(r.received_on)+(r.notes?' · '+r.notes:'')));
+  if(r.voided_at)left.append(element('small','Lançamento estornado','danger'));
+  item.append(left);
+  if(!r.voided_at){
+   item.append(rowButton('Estornar',async()=>{
+    if(!confirm('Estornar este recebimento de '+money(r.amount)+'?'))return;
+    const res=await db.from('fibonacci_payment_sheet_receipts').update({voided_at:new Date().toISOString()}).eq('id',r.id).select('id').maybeSingle();
+    if(res.error){$('receipt-message').textContent=res.error.message||'Falha ao estornar.';return}
+    await refresh();
+    $('receipt-message').textContent='Recebimento estornado.';
+    const updated=records.find(x=>x.id===selected);
+    if(updated)$('receipt-summary').textContent='Recebido: '+money(totalPaid(updated))+' · Saldo calculado: '+money(computedBalance(updated));
+    renderHistory();
+   },false));
+  }
+  root.append(item);
+ }
+}
+$('receipt-form').onsubmit=async ev=>{
+ ev.preventDefault();const f=ev.currentTarget,raw=Object.fromEntries(new FormData(f)),v=Number(raw.amount);
+ const r=records.find(x=>x.id===selected);
+ if(!r||!Number.isFinite(v)||v<=0||v>computedBalance(r)+.005){$('receipt-message').textContent='Confira o valor: não deve superar o saldo calculado.';return}
+ const b=$('receipt-save');b.disabled=true;$('receipt-message').textContent='';
+ try{
+  const res=await db.from('fibonacci_payment_sheet_receipts').insert({sheet_id:selected,amount:v,received_on:raw.received_on,notes:raw.notes||null}).select('id').maybeSingle();
+  if(res.error)throw new Error(res.error.message||'Falha ao registrar.');
+  await refresh();const updated=records.find(x=>x.id===selected);
+  if(updated)$('receipt-summary').textContent='Recebido: '+money(totalPaid(updated))+' · Saldo calculado: '+money(computedBalance(updated));
+  f.reset();f.elements.received_on.value=today();renderHistory();$('receipt-message').textContent='Recebimento registrado na nuvem.';
+ }catch(e){$('receipt-message').textContent=e.message||'Falha ao salvar.';}finally{b.disabled=false;}
+};
+function exportCSV(){
+ const headers=['Origem linha','Próxima cobrança','Paciente','Valor contratado','Pago no Excel','Novos recebimentos','Total recebido','Saldo informado Excel atualizado','Saldo calculado','Situação','Anotações','Divergência'];
+ const rows=visible().map(r=>[r.source_row||'',r.next_collection_date||'',r.patient_name,
+ r.contracted_amount,r.paid_amount==null?'':r.paid_amount,newMoney(r),totalPaid(r),
+ excelBalance(r)==null?'':excelBalance(r),computedBalance(r),r.payment_status,r.notes||'',divergent(r)?'SIM':'']);
+ const safe=v=>{
+  let s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+ };
+ const data='\ufeff'+[headers,...rows].map(row=>row.map(safe).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
+ const a=element('a');a.href=url;a.download='Fibonacci_planilha_pagamentos_'+today()+'.csv';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+const templates=[{"label":"7 dias depois — último contato","text":"Bom dia! [Nome do paciente], tudo bem?\n\nEste é nosso último contato referente ao pagamento em aberto do atendimento, vencido em [data]. Até o momento, o valor não foi identificado em nosso sistema.\nSolicitamos a regularização imediata do débito ou o envio do comprovante de pagamento. \nNa ausência de retorno ou pagamento, o débito será encaminhado para negativação junto aos órgãos de proteção ao crédito, conforme previsto em contrato.\n\nPermanecemos disponíveis para esclarecimentos dentro deste prazo final.\n\nAtenciosamente,\nGuilherme / Fibonnaci Odontologia.  "},{"label":"Mensagem do dia — cobrança","text":"Bom dia! [Nome do paciente].\n\nVerificamos que, até o momento, não consta em nosso sistema o pagamento referente ao atendimento realizado, com vencimento em [data].\nNosso setor financeiro aguarda um posicionamento para a regularização deste débito em aberto. \nSolicitamos, por gentileza, que o acerto seja realizado o quanto antes.\nCaso o pagamento já tenha sido efetuado, pedimos a gentileza de nos encaminhar o comprovante para conferência.\n\nPermanecemos à disposição para quaisquer esclarecimentos.\n\nAtenciosamente,\nGuilherme / Fibonacci Odontologia.\n"},{"label":"1 dia depois — lembrete","text":"Bom dia! [Nome do paciente].\n\nVerificamos que o pagamento referente ao atendimento, com vencimento em [data], ainda não consta como realizado. \nPedimos, por gentileza, que regularize assim que possível ou nos informe caso já tenha efetuado o pagamento.\nPermanecemos à disposição para eventuais dúvidas.\n\nAtenciosamente,\nGuilherme / Fibonacci Odontologia."},{"label":"1 dia antes — lembrete","text":"Bom dia! [Nome do paciente]. Tudo bem?\n\nPassando apenas para lembrar que o pagamento referente ao atendimento está programado para amanhã, [data]. \nCaso já tenha realizado o pagamento, por favor desconsidere esta mensagem.\nFico à disposição se precisar de qualquer esclarecimento.\n\nAtenciosamente,\nGuilherme / Fibonacci Odontologia."}];
+function renderTemplates(){
+ const root=$('templates');
+ for(const t of templates){
+  const details=element('details'),summary=element('summary',t.label),pre=element('pre',t.text),b=element('button','Copiar mensagem','btn small');
+  b.type='button';b.onclick=async()=>{try{await navigator.clipboard.writeText(t.text);b.textContent='Copiado';}catch{msg('Copie o texto manualmente; o navegador não autorizou a área de transferência.');}};
+  details.append(summary,pre,b);root.append(details);
+ }
+}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('add').onclick=()=>openEdit(null);
+$('reload').onclick=refresh;
+$('download').onclick=exportCSV;
+$('search').oninput=e=>{search=e.target.value.trim().toLocaleLowerCase('pt-BR');render()};
+$('filter').onchange=e=>{filter=e.target.value;render()};
+renderTemplates();refresh();setInterval(refresh,60000);
+})();
+</script></body></html>
