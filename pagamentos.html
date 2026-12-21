@@ -296,8 +296,16 @@ function renderQuickRows(){
   const note=element('input');
   note.name='notes';note.maxLength=250;note.placeholder='Pix, parcela...';note.setAttribute('aria-label','Observação do pagamento de '+r.patient_name);
   const submit=element('button','Salvar pagamento','btn small primary');submit.type='submit';
+  const preview=element('span','Digite o valor para visualizar o saldo atualizado.','payment-feedback');
   const feedback=element('span',null,'payment-feedback');feedback.setAttribute('role','status');
-  form.append(amount,day,note,submit,feedback);
+  const updatePreview=()=>{
+    if(!amount.value){preview.textContent='Digite o valor para visualizar o saldo atualizado.';return;}
+    const v=Number(amount.value);
+    if(!Number.isFinite(v)||v<=0){preview.textContent='Informe um valor válido.';return;}
+    preview.textContent='Após salvar: total recebido '+money(round(totalPaid(r)+v))+' · saldo restante '+money(round(computedBalance(r)-v))+'.';
+  };
+  amount.addEventListener('input',updatePreview);
+  form.append(amount,day,note,submit,preview,feedback);
   form.addEventListener('submit',async event=>{
    event.preventDefault();
    const v=Number(amount.value),remaining=computedBalance(r);
