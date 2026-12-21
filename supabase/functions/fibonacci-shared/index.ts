@@ -82,22 +82,16 @@ Deno.serve(async(req:Request)=>{
    return new Response(null,{status:204,headers:{
      'Access-Control-Allow-Origin': origin ?? '*',
      'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
-     'Access-Control-Allow-Headers':'content-type, x-fibonacci-access',
+     'Access-Control-Allow-Headers':'content-type',
      'Access-Control-Max-Age':'3600',
      'Vary':'Origin'
    }});
  }
  if(req.method==='GET'){
-   const {error}=await admin.from('fibonacci_shared_access').select('id').limit(1);
+   const {error}=await admin.from('appointments').select('id').limit(1);
    return json({ok:!error,service:'Fibonacci Shared API',database:!error},error?503:200,origin);
  }
  if(req.method!=='POST')return json({error:'Método não permitido'},405,origin);
- const token=req.headers.get('x-fibonacci-access') ?? '';
- if(token.length<32||token.length>200||!/^[a-zA-Z0-9_-]+$/.test(token))return json({error:'Link de acesso ausente ou inválido'},401,origin);
- const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
- const hash=Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');
- const {data:keyRow,error:keyError}=await admin.from('fibonacci_shared_access').select('id,expires_at').eq('token_hash',hash).eq('active',true).maybeSingle();
- if(keyError||!keyRow||keyRow.expires_at&&Date.parse(keyRow.expires_at)<=Date.now())return json({error:'Link de acesso inválido ou revogado'},401,origin);
  let input:any;
  try{const raw=await req.text();if(raw.length>18000)throw Error('Requisição grande');input=JSON.parse(raw)}catch{return json({error:'Requisição inválida'},400,origin)}
  const table=input.table as Table,op=input.op;
