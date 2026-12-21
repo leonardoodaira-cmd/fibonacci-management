@@ -20,11 +20,11 @@ dialog{padding:0;border:1px solid var(--border);border-radius:16px;box-shadow:0 
 <body><div class="shell"><aside class="side">
 <div class="brand"><div class="logo">F</div><div><strong>FIBONACCI</strong><small>MANAGEMENT</small></div></div>
 <div class="navgroup">GESTÃO DA CLÍNICA</div>
-<nav class="nav"><a href="/painel"><i>▦</i> Agenda</a><a class="active" href="/financeiro"><i>▤</i> Financeiro & boletos</a><a href="/agendar" target="_blank" rel="noopener noreferrer"><i>↗</i> Agendamento online</a><a href="/agenda"><i>↶</i> Voltar à agenda</a></nav>
-<div class="sidefoot">Dados sincronizados com o banco da clínica.<br>Compartilhe o link operacional somente com sua equipe.<br>Fibonacci Ateliê Dental</div>
-</aside><main><div class="top"><span>Fibonacci › Gestão › <strong>Boletos e comissões</strong></span><span class="chip">DADOS NA NUVEM</span></div>
+<nav class="nav"><a href="/painel"><i>▦</i> Agenda</a><a class="active" href="/financeiro"><i>▤</i> Financeiro & boletos</a><a href="/agenda"><i>↶</i> Voltar à agenda</a></nav>
+<div class="sidefoot">Dados sincronizados com o banco da clínica.<br>Compartilhe este link somente com sua equipe.<br>Fibonacci Ateliê Dental</div>
+</aside><main><div class="top"><span>Fibonacci › Gestão › <strong>Boletos e comissões</strong></span><span class="chip">ACESSO POR LINK</span></div>
 <section class="content" id="content"><div class="head"><div><div class="eyebrow">CONTROLE DE RECEBIMENTOS</div><h1>Financeiro e boletos</h1><p class="sub">Acompanhe contratos, parcelas recebidas e comissões por vendedor.</p></div><div class="actions"><button class="btn" id="reload">↻ Atualizar</button><button class="btn" id="export">↓ Exportar CSV</button><button class="btn" id="add-seller">＋ Vendedor</button><button class="btn primary" id="add-contract">＋ Novo boleto</button></div></div>
-<div class="notice-public"><strong>Sincronização ativada.</strong> Contratos, recebimentos, vendedores e comissões são gravados no banco de dados da Fibonacci. Qualquer pessoa com o link operacional completo poderá consultar e alterar esses dados.</div><div class="stats"><div class="stat"><div class="label">Total contratado</div><div class="num" id="sum-contracts">—</div><div class="hint">Valor integral dos contratos</div></div>
+<div class="notice-public"><strong>Sincronização ativada.</strong> Contratos, recebimentos, vendedores e comissões são gravados no banco de dados da Fibonacci. Qualquer pessoa que receber o link poderá consultar e alterar esses dados, sem chave ou login.</div><div class="stats"><div class="stat"><div class="label">Total contratado</div><div class="num" id="sum-contracts">—</div><div class="hint">Valor integral dos contratos</div></div>
 <div class="stat"><div class="label">Total recebido</div><div class="num" id="sum-received">—</div><div class="hint">Pagamentos efetivamente lançados</div></div>
 <div class="stat"><div class="label">Saldo a receber</div><div class="num" id="sum-balance">—</div><div class="hint">Contratado menos recebido</div></div>
 <div class="stat"><div class="label">Comissão liberada a repassar</div><div class="num" id="sum-due">—</div><div class="hint">Após recuperação da base de R$ 2.500</div></div></div>
@@ -68,12 +68,6 @@ const metrics=c=>{
  const repaid=sums(payouts.filter(p=>p.contract_id===c.id&&!p.voided_at));
  return {value,received,balance:Math.max(value-received,0),totalCommission,unlocked,repaid,due:Math.max(unlocked-repaid,0),overRepaid:Math.max(repaid-unlocked,0),pending:Math.max(totalCommission-unlocked,0)}
 };
-function displayAccess(){
- const content=$('content');content.replaceChildren();const card=node('div',null,'access');
- card.append(node('div','ACESSO POR LINK','eyebrow'),node('h1','Abra o link operacional completo'));
- card.append(node('p','Este painel usa um link compartilhado com chave de acesso, sem e-mail nem senha. Solicite o link completo à administração da Fibonacci.','muted'));
- const link=node('a','Voltar à agenda','btn primary');link.href='/agenda';card.append(link);content.append(card)
-}
 function safeBtn(label,onClick,cls='btn small'){const b=node('button',label,cls);b.type='button';b.onclick=onClick;return b}
 function tbl(headers,rows){const wrap=node('table');const thead=node('thead'),tr=node('tr');headers.forEach(x=>tr.append(node('th',x)));thead.append(tr);wrap.append(thead);const body=node('tbody');rows.forEach(row=>{const tr=node('tr');row.forEach(cell=>{const td=node('td');if(cell instanceof Node)td.append(cell);else td.textContent=String(cell??'');tr.append(td)});body.append(tr)});wrap.append(body);return wrap}
 function empty(title,detail){const d=node('div',null,'empty');d.append(node('strong',title),node('p',detail));return d}
@@ -137,7 +131,7 @@ async function refresh(){
  sellers=s;contracts=c;receipts=r;payouts=p;render();
  }catch(e){message('Falha ao atualizar dados. Confira a conexão e as permissões de acesso.')}
 }
-async function start(){if(!window.fibonacciHasAccess){displayAccess();return}canUse=true;await refresh();setInterval(refresh,60000)}
+async function start(){canUse=true;await refresh();setInterval(refresh,60000)}
 function show(id){$(id).showModal()}function close(id){$(id).close()}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{view=t.dataset.tab;render()};
