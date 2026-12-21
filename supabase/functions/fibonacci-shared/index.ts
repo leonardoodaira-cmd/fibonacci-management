@@ -12,6 +12,8 @@ type Table = typeof allowedTables[number];
 const uuidRe = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const timeRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
 const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+const dentists=['Dr. Leonardo Kuribaiashi','Dra. Rafaela Miranda'];
+const procedures=['Clínico geral','Implante','Endodontia','Lentes de porcelana — início','Lentes de porcelana — finalização'];
 const allowedOrigin = (origin: string|null) => !origin || /^https:\/\/fibonacci-management(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin);
 function json(body: unknown, status = 200, origin: string|null = null) {
   const headers: Record<string,string> = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin'};
@@ -26,7 +28,9 @@ function safeInsert(table:Table, p:Record<string,unknown>) {
   if (table==='appointments') {
     const name=clean(p.name),phone=clean(p.phone,25),starts_at=clean(p.starts_at,40);
     if(name.length<2 || !/^[0-9+ ()-]{10,25}$/.test(phone) || !timeRe.test(starts_at)) throw Error('Dados de agendamento inválidos');
-    return {name,phone,starts_at,status:'pending'};
+    const dentist=clean(p.dentist,80),procedure=clean(p.procedure,100);
+    if(!dentists.includes(dentist) || !procedures.includes(procedure)) throw Error('Selecione o dentista e o procedimento');
+    return {name,phone,starts_at,dentist,procedure,status:'pending'};
   }
   if(table==='boleto_sellers'){
     const name=clean(p.name);if(name.length<2)throw Error('Nome do vendedor inválido');
@@ -113,17 +117,54 @@ Deno.serve(async(req:Request)=>{
      const record=safeInsert(table,input.payload);
      await checkFinancialLimit(table,record);
      const {data,error}=await admin.from(table).insert(record).select('*').single();
-     if(error)throw Error(error.code==='23505'?'Registro já existe':error.code==='23514'?'Verifique os limites e horários':'Não foi possível salvar o registro');
+     if(error)throw Error(error.code==='23P01'?'Este dentista já tem atendimento nesse período':error.code==='23505'?'Registro já existe':error.code==='23514'?'Verifique os limites e horários':'Não foi possível salvar o registro');
      return json({data,error:null},200,origin);
    }
    if(op==='update'){
      const id=clean(input.id);
      if(!uuidRe.test(id))throw Error('Registro inválido');
      if(table==='appointments'){
-       const status=clean(input.payload?.status);
-       if(!['pending','confirmed','completed','cancelled'].includes(status))throw Error('Status inválido');
-       const {data,error}=await admin.from('appointments').update({status}).eq('id',id).select('*').maybeSingle();
-       if(error||!data)throw Error('Não foi possível alterar o agendamento');
+       const payload=input.payload;
+       if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Alteração inválida');
+       const keys=Object.keys(payload);
+       if(!keys.length||keys.some(k=>!['status','name','phone','starts_at','dentist','procedure'].includes(k)))throw Error('Campos de alteração inválidos');
+       const patch:Record<string,unknown>={};
+       if('status' in payload){
+         const status=clean(payload.status);
+         if(!['pending','confirmed','completed','cancelled'].includes(status))throw Error('Status inválido');
+         patch.status=status;
+       }
+       if('name' in payload){
+         const name=clean(payload.name);
+         if(name.length<2)throw Error('Nome inválido');
+         patch.name=name;
+       }
+       if('phone' in payload){
+         const phone=clean(payload.phone,25);
+         if(!/^[0-9+ ()-]{10,25}$/.test(phone))throw Error('Telefone inválido');
+         patch.phone=phone;
+       }
+       if('dentist' in payload){
+         const dentist=clean(payload.dentist,80);
+         if(!dentists.includes(dentist))throw Error('Dentista inválido');
+         patch.dentist=dentist;
+       }
+       if('procedure' in payload){
+         const procedure=clean(payload.procedure,100);
+         if(!procedures.includes(procedure))throw Error('Procedimento inválido');
+         patch.procedure=procedure;
+       }
+       if('starts_at' in payload){
+         const starts_at=clean(payload.starts_at,40);
+         if(!timeRe.test(starts_at)||!Number.isFinite(Date.parse(starts_at)))throw Error('Horário inválido');
+         patch.starts_at=starts_at;
+         const {data:existing,error:readError}=await admin.from('appointments').select('starts_at').eq('id',id).maybeSingle();
+         if(readError||!existing)throw Error('Agendamento não encontrado');
+         if(Date.parse(starts_at)!==Date.parse(existing.starts_at))patch.status='pending';
+       }
+       const {data,error}=await admin.from('appointments').update(patch).eq('id',id).select('*').maybeSingle();
+       if(error)throw Error(error.code==='23P01'?'Este dentista já tem atendimento nesse período':error.code==='23514'?'Verifique o horário e os campos':'Não foi possível atualizar o agendamento');
+       if(!data)throw Error('Agendamento não encontrado');
        return json({data,error:null},200,origin);
      }
      if(table==='boleto_receipts'){
