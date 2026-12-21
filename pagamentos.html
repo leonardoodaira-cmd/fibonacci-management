@@ -27,6 +27,36 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 .ledger tbody tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #e2bd48}
 .ledger tbody tr.row-legal td:first-child{box-shadow:inset 4px 0 0 #c65259}
 .ledger tbody tr.row-unknown td:first-child{box-shadow:inset 4px 0 0 #acb7c7}
+.management-tabs{display:flex;align-items:center;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.management-tabs button{background:#fff;color:var(--ink);padding:12px 18px;border:1px solid var(--border);border-radius:10px;font-weight:720}
+.management-tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.management-tabs button:focus-visible{outline:3px solid #8babe2;outline-offset:2px}
+.quickwrap{max-height:74vh;overflow:auto}
+.quick-ledger{min-width:1220px;width:100%;border-collapse:collapse;font-size:12px}
+.quick-ledger th{position:sticky;top:0;background:#f7f9fc;z-index:1;color:#65748a;padding:13px 11px;text-align:left;border-bottom:1px solid var(--border)}
+.quick-ledger td{padding:13px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle}
+.quick-ledger .quick-name{font-weight:750;font-size:13px}
+.quick-ledger .quick-value{font-weight:700;white-space:nowrap}
+.quick-ledger .quick-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.quick-ledger .quick-form input{padding:9px 8px;border:1px solid #d9e1e9;border-radius:7px;background:white;color:var(--ink);font-size:12px}
+.quick-ledger .quick-form input[type=number]{width:122px}
+.quick-ledger .quick-form input[type=date]{width:141px}
+.quick-ledger .quick-form input[name=notes]{width:140px}
+.quick-ledger .quick-form .btn{padding:9px 10px}
+.quick-ledger .quick-form .payment-feedback{display:block;flex-basis:100%;font-size:11px;color:#926123;min-height:14px}
+.quick-ledger .quick-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+.quick-ledger tbody tr.row-on-time{background:#f3fcf6}
+.quick-ledger tbody tr.row-overdue{background:#fffaf0}
+.quick-ledger tbody tr.row-legal{background:#fdf1f0}
+.quick-ledger tbody tr.row-unknown{background:#f8fafc}
+.quick-ledger tbody tr td:first-child{border-left:4px solid transparent}
+.quick-ledger tbody tr.row-on-time td:first-child{border-left-color:#51a976}
+.quick-ledger tbody tr.row-overdue td:first-child{border-left-color:#e2bd48}
+.quick-ledger tbody tr.row-legal td:first-child{border-left-color:#c65259}
+.quick-ledger tbody tr.row-unknown td:first-child{border-left-color:#acb7c7}
+.quick-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quick-controls input,.quick-controls select{padding:10px 11px;border:1px solid var(--border);border-radius:9px}
+.quick-controls input{min-width:190px}
 .status-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .status-filter{border:1px solid var(--border);border-radius:12px;text-align:left;padding:15px 18px;background:#fff;color:var(--ink)}
 .status-filter:focus-visible{outline:3px solid #29486c99;outline-offset:2px}
@@ -46,7 +76,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 <div class="sidefoot">Dados sincronizados na nuvem.<p>Somente compartilhe o endereço operacional com a equipe.</p>Fibonacci Ateliê Dental</div></aside>
 <main class="main"><div class="top"><div class="crumb">Fibonacci › Gestão › <strong>Planilha de pagamentos</strong></div><span class="pill">ACESSO POR LINK</span></div>
 <div class="content"><div class="head"><div><div class="eyebrow">CONTROLE FINANCEIRO · EXCEL IMPORTADO</div><h1>Planilha de pagamentos</h1><p class="sub">Cobranças organizadas por vencimento, situação jurídica, pagamentos e observações.</p></div>
-<div class="actions"><button class="btn" id="reload">↻ Atualizar</button><button class="btn" id="download">↓ Exportar CSV</button><button class="btn primary" id="add">＋ Novo registro</button></div></div>
+<div class="actions"><button class="btn primary" id="open-payments" type="button">＋ Atualizar pagamentos</button><button class="btn" id="reload">↻ Atualizar</button><button class="btn" id="download">↓ Exportar CSV</button><button class="btn primary" id="add">＋ Novo registro</button></div></div>
 <div class="notice"><strong>Importação histórica:</strong> valores e situações foram preservados como estavam no Excel. O saldo informado e o saldo calculado são exibidos separadamente. Os saldos originais do Excel são mantidos para conferência. A situação de cobrança é calculada automaticamente pela data; a negativação só é registrada manualmente. Qualquer pessoa com o link pode editar esta planilha.</div>
 <section class="stats">
 <div class="stat"><div class="label">Total contratado</div><div class="value" id="sum-total">—</div><div class="detail">Valores cadastrados na planilha</div></div>
@@ -61,7 +91,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 <button class="status-filter red" type="button" data-class="juridico" aria-pressed="false"><strong>Jurídico · já negativados</strong><span class="count" id="count-legal">—</span></button>
 <button class="status-filter gray" type="button" data-class="sem_data" aria-pressed="false"><strong>Sem data de cobrança</strong><span class="count" id="count-unknown">—</span></button>
 </section>
-<section class="panel"><div class="panelhead"><div><h2>Pagamentos e cobranças</h2><p id="row-count">Carregando registros...</p></div>
+<div class="management-tabs" role="tablist" aria-label="Modo de gestão de pagamentos">
+<button id="tab-ledger" class="active" type="button" role="tab" aria-selected="true" aria-controls="ledger-panel">Planilha geral</button>
+<button id="tab-payments" type="button" role="tab" aria-selected="false" aria-controls="quick-panel">Atualizar pagamentos e datas</button>
+</div>
+<section class="panel" id="ledger-panel" role="tabpanel" aria-labelledby="tab-ledger"><div class="panelhead"><div><h2>Pagamentos e cobranças</h2><p id="row-count">Carregando registros...</p></div>
 <div class="filters"><input id="search" type="search" aria-label="Buscar paciente" placeholder="Buscar paciente ou observação">
 <select id="filter" aria-label="Filtrar registros">
 <option value="all">Todos os registros</option>
@@ -78,7 +112,19 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 </select></div></div>
 <div class="tablewrap"><table class="ledger"><thead><tr><th>Próxima cobrança</th><th>Paciente</th><th>Valor contratado</th><th>Pago no Excel</th><th>Recebimentos novos</th><th>Total recebido</th><th>Saldo do Excel</th><th>Saldo calculado</th><th>Classificação da cobrança</th><th>Anotações</th><th>Ações</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="empty">Carregando dados...</td></tr></tbody></table></div>
 <div class="foot">Verde: em dia ou quitado; amarelo: data de cobrança vencida com saldo; vermelho: setor jurídico já negativado (registro manual); cinza: sem vencimento. As cores são atualizadas por data, sem negativação automática. O saldo original do Excel permanece disponível.</div></section>
-<section class="panel"><div class="panelhead"><div><h2>Modelos de cobrança do Excel</h2><p>Mensagens originais da aba “Devedores”, disponíveis para consulta e cópia.</p></div></div><div class="templates" id="templates"></div></section>
+<section class="panel hide" id="quick-panel" role="tabpanel" aria-labelledby="tab-payments">
+<div class="panelhead">
+<div><h2>Atualizar pagamentos dos pacientes</h2><p>Informe o valor recebido e a data. Ao salvar, total recebido, saldo devedor e classificação são atualizados automaticamente.</p></div>
+<div class="quick-controls"><input id="quick-search" type="search" placeholder="Localizar paciente" aria-label="Localizar paciente para registrar pagamento">
+<select id="quick-scope" aria-label="Filtrar pagamentos"><option value="due">Com saldo pendente</option><option value="all">Todos os pacientes</option></select></div>
+</div>
+<div class="quickwrap"><table class="quick-ledger"><thead><tr>
+<th>Paciente</th><th>Contratado</th><th>Já recebeu</th><th>Saldo devedor</th><th>Último pagamento</th>
+<th>Registrar valor e data</th><th>Histórico / corrigir</th>
+</tr></thead><tbody id="quick-rows"><tr><td colspan="7" class="empty">Carregando pagamentos...</td></tr></tbody></table></div>
+<div class="foot">Cada novo pagamento é somado ao total já recebido e gravado no histórico na nuvem. Para corrigir data ou valor de um lançamento anterior, use “Histórico / corrigir”. Os valores históricos do Excel não são sobrescritos.</div>
+</section>
+<section class="panel" id="templates-panel"><div class="panelhead"><div><h2>Modelos de cobrança do Excel</h2><p>Mensagens originais da aba “Devedores”, disponíveis para consulta e cópia.</p></div></div><div class="templates" id="templates"></div></section>
 <p class="msg" id="message" role="status"></p>
 </div></main></div>
 <dialog id="edit-dialog"><form id="edit-form"><header><div><div class="eyebrow">PLANILHA DE PAGAMENTOS</div><h2 id="edit-title">Cadastrar registro</h2></div><button class="close" type="button" data-close aria-label="Fechar">×</button></header>
@@ -101,7 +147,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 <label>Valor recebido (R$)<input type="number" name="amount" min=".01" step=".01" required></label>
 <label>Data do recebimento<input type="date" name="received_on" required></label></div>
 <label>Observação<input name="notes" maxlength="250" placeholder="Pix, boleto, parcela..."></label>
-<button class="btn primary" type="submit" id="receipt-save">Registrar recebimento</button><p class="msg" id="receipt-message"></p></form>
+<button class="btn primary" type="submit" id="receipt-save">Registrar recebimento</button>
+<button class="btn small hide" type="button" id="receipt-cancel-edit">Cancelar correção</button>
+<p class="msg" id="receipt-message"></p></form>
 <h3 style="font-size:14px;margin:22px 0 6px">Histórico de lançamentos novos</h3><div class="history" id="history"></div></div>
 <footer><button type="button" class="btn" data-close>Fechar</button></footer></dialog>
 <script src="/shared-client.js"></script><script defer src="/install.js"></script>
@@ -119,6 +167,7 @@ const element=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undef
 const msg=t=>$('message').textContent=t;
 const allowedStatuses=['PAGO','AGUARDANDO','DEVENDO','REGULAR','ATRASADO','COBRANÇA JUDICIAL'];
 let records=[],receipts=[],search='',filter='all',selected=null,editId=null,loaded=false;
+let managementTab='ledger',quickSearch='',quickScope='due',receiptEditingId=null;
 const activePayments=id=>receipts.filter(x=>x.sheet_id===id&&!x.voided_at);
 const newMoney=r=>round(activePayments(r.id).reduce((a,x)=>a+Number(x.amount),0));
 const totalPaid=r=>round((Number(r.paid_amount)||0)+newMoney(r));
@@ -203,6 +252,73 @@ function render(){
   buttons.append(rowButton('Receber',()=>openReceipt(r),true),rowButton('Editar',()=>openEdit(r),false));
   td.append(buttons);root.append(tr);
  }
+  renderQuickRows();
+}
+function switchManagementTab(tab,focus=false){
+ managementTab=tab==='payments'?'payments':'ledger';
+ const payments=managementTab==='payments';
+ $('ledger-panel').classList.toggle('hide',payments);
+ $('quick-panel').classList.toggle('hide',!payments);
+ $('templates-panel').classList.toggle('hide',payments);
+ $('tab-ledger').classList.toggle('active',!payments);
+ $('tab-payments').classList.toggle('active',payments);
+ $('tab-ledger').setAttribute('aria-selected',String(!payments));
+ $('tab-payments').setAttribute('aria-selected',String(payments));
+ if(focus)(payments?$('quick-panel'):$('ledger-panel')).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function lastPayment(r){
+ const xs=activePayments(r.id).sort((a,b)=>String(b.received_on).localeCompare(String(a.received_on))||String(b.created_at).localeCompare(String(a.created_at)));
+ return xs.length?fmtDate(xs[0].received_on):(Number(r.paid_amount||0)>0?'Valor importado · sem data':'—');
+}
+function renderQuickRows(){
+ const root=$('quick-rows');root.replaceChildren();
+ const arr=records.filter(r=>{
+  if(quickScope==='due'&&computedBalance(r)<=.009)return false;
+  return !quickSearch||(r.patient_name+' '+(r.notes||'')).toLocaleLowerCase('pt-BR').includes(quickSearch);
+ }).sort((a,b)=>a.patient_name.localeCompare(b.patient_name,'pt-BR'));
+ if(!arr.length){const tr=element('tr');const td=element('td','Nenhum paciente para estes filtros.','empty');td.colSpan=7;tr.append(td);root.append(tr);return;}
+ for(const r of arr){
+  const tr=element('tr',null,'row-'+categoryCSS(classOf(r)));
+  const tdName=addTextCell(tr,r.patient_name,'quick-name');
+  tdName.append(element('small',labelOf(r),'muted'));
+  addTextCell(tr,money(r.contracted_amount),'quick-amount');
+  addTextCell(tr,money(totalPaid(r)),'quick-amount');
+  addTextCell(tr,money(computedBalance(r)),'quick-value');
+  addTextCell(tr,lastPayment(r),'muted');
+  const entryCell=addTextCell(tr,null);
+  const form=element('form',null,'quick-form');
+  const amount=element('input');
+  amount.type='number';amount.name='amount';amount.min='.01';amount.step='.01';amount.max=Math.max(0,computedBalance(r)).toFixed(2);amount.required=true;
+  amount.placeholder='R$ recebido';amount.setAttribute('aria-label','Valor pago por '+r.patient_name);
+  const day=element('input');
+  day.type='date';day.name='received_on';day.value=today();day.required=true;
+  day.setAttribute('aria-label','Data do pagamento de '+r.patient_name);
+  const note=element('input');
+  note.name='notes';note.maxLength=250;note.placeholder='Pix, parcela...';note.setAttribute('aria-label','Observação do pagamento de '+r.patient_name);
+  const submit=element('button','Salvar pagamento','btn small primary');submit.type='submit';
+  const feedback=element('span',null,'payment-feedback');feedback.setAttribute('role','status');
+  form.append(amount,day,note,submit,feedback);
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();
+   const v=Number(amount.value),remaining=computedBalance(r);
+   if(!Number.isFinite(v)||v<=0||v>remaining+.005||!/^\d{4}-\d{2}-\d{2}$/.test(day.value)){
+     feedback.textContent='Confira valor e data. O pagamento não pode superar o saldo.';return;
+   }
+   submit.disabled=true;feedback.textContent='Salvando...';
+   try{
+    const result=await db.from('fibonacci_payment_sheet_receipts')
+      .insert({sheet_id:r.id,amount:round(v),received_on:day.value,notes:note.value.trim()||null})
+      .select('id').maybeSingle();
+    if(result.error)throw Error(result.error.message||'Não foi possível registrar o recebimento');
+    await refresh();
+    msg('Pagamento de '+money(v)+' registrado para '+r.patient_name+' em '+fmtDate(day.value)+'. Saldo atualizado.');
+   }catch(e){feedback.textContent=e.message||'Falha ao salvar. Tente novamente.';submit.disabled=false;}
+  });
+  entryCell.append(form);
+  const actions=addTextCell(tr,null);
+  actions.append(rowButton('Histórico / corrigir',()=>openReceipt(r),false));
+  root.append(tr);
+ }
 }
 async function getAll(table){
  const output=[];
@@ -258,6 +374,9 @@ $('edit-form').onsubmit=async event=>{
 };
 function openReceipt(r){
  selected=r.id;
+ receiptEditingId=null;
+ $('receipt-save').textContent='Registrar recebimento';
+ $('receipt-cancel-edit').classList.add('hide');
  $('receipt-title').textContent='Recebimentos · '+r.patient_name;
  $('receipt-summary').textContent='Valor contratado: '+money(r.contracted_amount)+' · Recebido até agora: '+money(totalPaid(r))+' · Saldo calculado: '+money(computedBalance(r))+'.';
  $('receipt-form').reset();$('receipt-form').elements.received_on.value=today();
@@ -275,6 +394,18 @@ function renderHistory(){
   if(r.voided_at)left.append(element('small','Lançamento estornado','danger'));
   item.append(left);
   if(!r.voided_at){
+   item.append(rowButton('Corrigir',()=>{
+    receiptEditingId=r.id;
+    const f=$('receipt-form');
+    f.elements.amount.value=Number(r.amount).toFixed(2);
+    f.elements.received_on.value=String(r.received_on).slice(0,10);
+    f.elements.notes.value=r.notes||'';
+    f.elements.amount.max=Math.max(0,computedBalance(records.find(x=>x.id===selected))+Number(r.amount)).toFixed(2);
+    $('receipt-save').textContent='Salvar correção';
+    $('receipt-cancel-edit').classList.remove('hide');
+    $('receipt-message').textContent='Editando o lançamento de '+fmtDate(r.received_on)+'.';
+    f.scrollIntoView({behavior:'smooth',block:'nearest'});
+   },false));
    item.append(rowButton('Estornar',async()=>{
     if(!confirm('Estornar este recebimento de '+money(r.amount)+'?'))return;
     const res=await db.from('fibonacci_payment_sheet_receipts').update({voided_at:new Date().toISOString()}).eq('id',r.id).select('id').maybeSingle();
@@ -289,17 +420,38 @@ function renderHistory(){
   root.append(item);
  }
 }
-$('receipt-form').onsubmit=async ev=>{
- ev.preventDefault();const f=ev.currentTarget,raw=Object.fromEntries(new FormData(f)),v=Number(raw.amount);
+function cancelReceiptCorrection(){
+ receiptEditingId=null;
+ $('receipt-form').reset();
+ $('receipt-form').elements.received_on.value=today();
+ $('receipt-save').textContent='Registrar recebimento';
+ $('receipt-cancel-edit').classList.add('hide');
  const r=records.find(x=>x.id===selected);
- if(!r||!Number.isFinite(v)||v<=0||v>computedBalance(r)+.005){$('receipt-message').textContent='Confira o valor: não deve superar o saldo calculado.';return}
- const b=$('receipt-save');b.disabled=true;$('receipt-message').textContent='';
+ if(r)$('receipt-form').elements.amount.max=Math.max(0,computedBalance(r)).toFixed(2);
+}
+$('receipt-cancel-edit').onclick=cancelReceiptCorrection;
+$('receipt-form').onsubmit=async ev=>{
+ ev.preventDefault();
+ const f=ev.currentTarget,raw=Object.fromEntries(new FormData(f)),v=Number(raw.amount);
+ const patient=records.find(x=>x.id===selected);
+ const previous=receiptEditingId?receipts.find(x=>x.id===receiptEditingId&&!x.voided_at):null;
+ const max=patient?computedBalance(patient)+(previous?Number(previous.amount):0):0;
+ if(!patient||!Number.isFinite(v)||v<=0||v>max+.005||!/^\d{4}-\d{2}-\d{2}$/.test(raw.received_on)){
+   $('receipt-message').textContent='Confira o valor e a data. O lançamento não pode ultrapassar o total contratado.';return;
+ }
+ const b=$('receipt-save'),wasEdit=Boolean(previous);b.disabled=true;$('receipt-message').textContent='';
  try{
-  const res=await db.from('fibonacci_payment_sheet_receipts').insert({sheet_id:selected,amount:v,received_on:raw.received_on,notes:raw.notes||null}).select('id').maybeSingle();
-  if(res.error)throw new Error(res.error.message||'Falha ao registrar.');
-  await refresh();const updated=records.find(x=>x.id===selected);
+  const values={amount:round(v),received_on:raw.received_on,notes:raw.notes||null};
+  const q=previous?db.from('fibonacci_payment_sheet_receipts').update(values).eq('id',previous.id):
+    db.from('fibonacci_payment_sheet_receipts').insert({sheet_id:selected,...values});
+  const res=await q.select('id').maybeSingle();
+  if(res.error)throw new Error(res.error.message||'Falha ao salvar.');
+  cancelReceiptCorrection();
+  await refresh();
+  const updated=records.find(x=>x.id===selected);
   if(updated)$('receipt-summary').textContent='Recebido: '+money(totalPaid(updated))+' · Saldo calculado: '+money(computedBalance(updated));
-  f.reset();f.elements.received_on.value=today();renderHistory();$('receipt-message').textContent='Recebimento registrado na nuvem.';
+  renderHistory();
+  $('receipt-message').textContent=wasEdit?'Data e valor corrigidos. Totais atualizados.':'Recebimento registrado. Totais atualizados.';
  }catch(e){$('receipt-message').textContent=e.message||'Falha ao salvar.';}finally{b.disabled=false;}
 };
 function exportCSV(){
@@ -330,6 +482,11 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 $('add').onclick=()=>openEdit(null);
 $('reload').onclick=refresh;
 $('download').onclick=exportCSV;
+$('tab-ledger').onclick=()=>switchManagementTab('ledger');
+$('tab-payments').onclick=()=>switchManagementTab('payments');
+$('open-payments').onclick=()=>switchManagementTab('payments',true);
+$('quick-search').oninput=e=>{quickSearch=e.target.value.trim().toLocaleLowerCase('pt-BR');renderQuickRows()};
+$('quick-scope').onchange=e=>{quickScope=e.target.value;renderQuickRows()};
 $('search').oninput=e=>{search=e.target.value.trim().toLocaleLowerCase('pt-BR');render()};
 $('filter').onchange=e=>{filter=e.target.value;render()};
 document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{
