@@ -10,11 +10,11 @@
     },
     {
       "source": "/agenda",
-      "destination": "/agenda-aberta.html"
+      "destination": "/agenda-publica.html"
     },
     {
       "source": "/painel",
-      "destination": "/agenda-aberta.html"
+      "destination": "/agenda-publica.html"
     },
     {
       "source": "/financeiro-interno",
