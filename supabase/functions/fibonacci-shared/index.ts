@@ -7,7 +7,7 @@ try {
   if (keys.default) adminKey = keys.default;
 } catch (_) { /* legacy key fallback */ }
 const admin = createClient(supabaseUrl, adminKey, { auth: { persistSession: false, autoRefreshToken: false } });
-const allowedTables = ['appointments','boleto_sellers','boleto_contracts','boleto_receipts','boleto_commission_payouts'] as const;
+const allowedTables = ['appointments','boleto_sellers','boleto_contracts','boleto_receipts','boleto_commission_payouts','fibonacci_payment_sheet','fibonacci_payment_sheet_receipts'] as const;
 type Table = typeof allowedTables[number];
 const uuidRe = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const timeRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
@@ -54,9 +54,42 @@ function safeInsert(table:Table, p:Record<string,unknown>) {
     if(!uuidRe.test(contract_id)||!dateRe.test(paid_on)||!Number.isFinite(v))throw Error('Repasse inválido');
     return {contract_id,paid_on,amount:v,notes:clean(p.notes,250)||null};
   }
+
+  if(table==='fibonacci_payment_sheet'){
+    const patient_name=clean(p.patient_name),v=Number(p.contracted_amount),paid=p.paid_amount==null||p.paid_amount===''?null:Number(p.paid_amount);
+    const reported=p.reported_balance==null||p.reported_balance===''?null:Number(p.reported_balance);
+    const next_date=p.next_collection_date?clean(p.next_collection_date,10):null;
+    const payment_status=clean(p.payment_status,40)||'AGUARDANDO';
+    if(patient_name.length<2||!Number.isFinite(v)||v<0||v>=100000000||
+       (paid!==null&&(!Number.isFinite(paid)||paid<0||paid>=100000000))||
+       (reported!==null&&(!Number.isFinite(reported)||reported<0||reported>=100000000))||
+       (next_date&&!dateRe.test(next_date))||
+       !['PAGO','AGUARDANDO','DEVENDO','REGULAR','ATRASADO','COBRANÇA JUDICIAL'].includes(payment_status))
+       throw Error('Confira os dados da planilha de pagamentos');
+    return {patient_name,contracted_amount:Math.round(v*100)/100,
+      paid_amount:paid===null?null:Math.round(paid*100)/100,
+      reported_balance:reported===null?null:Math.round(reported*100)/100,
+      next_collection_date:next_date,payment_status,notes:clean(p.notes,3000)||null};
+  }
+  if(table==='fibonacci_payment_sheet_receipts'){
+    const sheet_id=clean(p.sheet_id),received_on=clean(p.received_on,10),v=amount(p.amount);
+    if(!uuidRe.test(sheet_id)||!dateRe.test(received_on)||!Number.isFinite(v))
+      throw Error('Recebimento inválido');
+    return {sheet_id,received_on,amount:v,notes:clean(p.notes,250)||null};
+  }
   throw Error('Tabela desconhecida');
 }
 async function checkFinancialLimit(table:Table, record:Record<string,unknown>) {
+  if(table==='fibonacci_payment_sheet_receipts'){
+    const id=record.sheet_id as string;
+    const {data:sheet,error:sErr}=await admin.from('fibonacci_payment_sheet').select('contracted_amount,paid_amount').eq('id',id).maybeSingle();
+    if(sErr||!sheet)throw Error('Paciente não encontrado na planilha');
+    const {data:previous,error:pErr}=await admin.from('fibonacci_payment_sheet_receipts').select('amount').eq('sheet_id',id).is('voided_at',null);
+    if(pErr)throw Error('Não foi possível conferir pagamentos');
+    const actual=Number(sheet.paid_amount||0)+(previous||[]).reduce((n,r)=>n+Number(r.amount),0);
+    if(actual+Number(record.amount)>Number(sheet.contracted_amount)+0.005)throw Error('O recebimento supera o total contratado');
+    return;
+  }
   if(table!=='boleto_receipts'&&table!=='boleto_commission_payouts')return;
   const contractId=record.contract_id as string;
   const {data:contract,error:contractError}=await admin.from('boleto_contracts').select('total_amount').eq('id',contractId).single();
@@ -159,6 +192,26 @@ Deno.serve(async(req:Request)=>{
        const {data,error}=await admin.from('appointments').update(patch).eq('id',id).select('*').maybeSingle();
        if(error)throw Error(error.code==='23P01'?'Este dentista já tem atendimento nesse período':error.code==='23514'?'Verifique o horário e os campos':'Não foi possível atualizar o agendamento');
        if(!data)throw Error('Agendamento não encontrado');
+       return json({data,error:null},200,origin);
+     }
+
+     if(table==='fibonacci_payment_sheet'){
+       const p=input.payload;
+       if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Alteração inválida');
+       const keys=Object.keys(p);
+       if(!keys.length||keys.some(k=>!['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','notes'].includes(k)))
+         throw Error('Campos de alteração inválidos');
+       const {data:old,error:oldErr}=await admin.from('fibonacci_payment_sheet').select('*').eq('id',id).maybeSingle();
+       if(oldErr||!old)throw Error('Registro não encontrado');
+       const candidate=safeInsert(table,{...old,...p});
+       const {data,error}=await admin.from('fibonacci_payment_sheet').update(candidate).eq('id',id).select('*').maybeSingle();
+       if(error||!data)throw Error('Falha ao salvar a planilha');
+       return json({data,error:null},200,origin);
+     }
+     if(table==='fibonacci_payment_sheet_receipts'){
+       if(!input.payload?.voided_at)throw Error('Apenas estorno é permitido');
+       const {data,error}=await admin.from('fibonacci_payment_sheet_receipts').update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null).select('*').maybeSingle();
+       if(error||!data)throw Error('Não foi possível estornar recebimento');
        return json({data,error:null},200,origin);
      }
      if(table==='boleto_receipts'){
