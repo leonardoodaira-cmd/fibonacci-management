@@ -17,7 +17,7 @@
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 20px;box-shadow:var(--shadow)}.stat .k{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}.stat .v{font-size:30px;font-weight:750;letter-spacing:-.6px;margin-top:10px}.stat .dot{width:9px;height:9px;border-radius:50%;background:#d2dce9;display:inline-block}.stat:nth-child(2) .dot{background:#f3c577}.stat:nth-child(3) .dot{background:#69b6a0}.stat:nth-child(4) .dot{background:#87a7d9}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:0}.panelhead{padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.panelhead h2{font-size:17px;margin:0;font-weight:750}.panelhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.datecontrols{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.datecontrols input{max-width:148px;border:1px solid var(--line);padding:8px 9px;border-radius:9px;background:#fff;color:var(--ink)}.seg{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}.seg button{border:0;background:transparent;padding:6px 11px;border-radius:6px;color:var(--muted);font-weight:650}.seg button.active{background:var(--navy);color:white}
-.calendarwrap{overflow-x:auto}.calendar{min-width:650px}.cal-grid{display:grid;grid-template-columns:74px repeat(var(--days),minmax(0,1fr))}.cal-head{position:sticky;top:0;z-index:1;background:#f9fafc;border-bottom:1px solid var(--line)}.cal-head .day{padding:13px 4px;text-align:center;border-left:1px solid var(--line);color:#728198;font-size:11px}.cal-head .day strong{display:block;font-size:19px;color:#29374c}.cal-head .day.today strong{color:#b2915a}.time-label{padding:11px 10px;text-align:center;color:#95a1b3;font-size:11px;border-bottom:1px solid #edf1f5;min-height:67px}.slot{border-left:1px solid #edf1f5;border-bottom:1px solid #edf1f5;height:67px;padding:4px;position:relative;cursor:pointer}.slot:hover{background:#f7f9fc}.slot.overnight{background:#fbfcff}.slot .emptyhint{opacity:0;text-align:center;color:#90a1b7;font-size:11px;margin-top:15px}.slot:hover .emptyhint{opacity:1}.event{height:100%;overflow:hidden;position:relative;z-index:0;border-left:3px solid #dcae65;background:#fff6e6;border-radius:6px;padding:5px 7px;font-size:11px;color:#735729;cursor:pointer}.event strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:11px}.event small{display:block;font-size:10px;opacity:.8}.event.confirmed{background:#e8f8f1;color:#2a7457;border-color:#4ead8c}.event.completed{background:#eaf0fa;color:#456991;border-color:#86a2cc}.event.cancelled{background:#f2f3f5;color:#748296;border-color:#aab5c2;text-decoration:line-through}.event .more{position:absolute;bottom:3px;right:5px;font-size:10px;font-weight:750}
+.calendarwrap{overflow:auto;max-height:72vh}.calendar{min-width:650px}.cal-grid{display:grid;grid-template-columns:74px repeat(var(--days),minmax(0,1fr))}.cal-head{position:sticky;top:0;z-index:1;background:#f9fafc;border-bottom:1px solid var(--line)}.cal-head .day{padding:13px 4px;text-align:center;border-left:1px solid var(--line);color:#728198;font-size:11px}.cal-head .day strong{display:block;font-size:19px;color:#29374c}.cal-head .day.today strong{color:#b2915a}.time-label{padding:11px 10px;text-align:center;color:#95a1b3;font-size:11px;border-bottom:1px solid #edf1f5;min-height:44px}.slot{border-left:1px solid #edf1f5;border-bottom:1px solid #edf1f5;min-height:44px;height:auto;padding:3px;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:3px}.slot:hover{background:#f7f9fc}.slot.overnight{background:#fbfcff}.slot .emptyhint{opacity:0;text-align:center;color:#90a1b7;font-size:11px;margin-top:15px}.slot:hover .emptyhint{opacity:1}.event{height:auto;min-height:36px;width:100%;overflow:hidden;position:relative;z-index:0;border-left:3px solid #dcae65;background:#fff6e6;border-radius:6px;padding:5px 7px;font-size:11px;color:#735729;cursor:pointer}.event strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:11px}.event small{display:block;font-size:10px;opacity:.8}.event.confirmed{background:#e8f8f1;color:#2a7457;border-color:#4ead8c}.event.completed{background:#eaf0fa;color:#456991;border-color:#86a2cc}.event.cancelled{background:#f2f3f5;color:#748296;border-color:#aab5c2;text-decoration:line-through}.event .more{position:absolute;bottom:3px;right:5px;font-size:10px;font-weight:750}
 .rightcol{display:flex;flex-direction:column;gap:18px}.righthead{padding:18px 19px;border-bottom:1px solid var(--line);font-size:16px;font-weight:750}.rightbody{padding:17px 19px}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 10px;outline:0}.search:focus,input:focus,select:focus{border-color:#bd9b67;outline:2px solid #c9ac7d24}.filter{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white;margin:0 0 12px;color:var(--ink)}.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;color:#728097}.legend span{display:flex;align-items:center;gap:7px}.legend b{width:8px;height:8px;border-radius:50%;background:#dfb573}.legend .conf b{background:#4ead8c}.legend .done b{background:#86a2cc}.legend .canc b{background:#aab5c2}
 .upcoming{max-height:470px;overflow:auto}.up-item{padding:12px 0;border-bottom:1px solid #eef1f6}.up-item:last-child{border:0}.up-item .up-name{font-weight:750;font-size:13px}.up-item small{display:block;color:var(--muted);margin:2px 0 7px}.pill{display:inline-flex;align-items:center;border-radius:99px;font-size:10px;padding:4px 8px;font-weight:750;background:#fff3dd;color:#966d2a}.pill.confirmed{background:#e3f5ed;color:#397b60}.pill.completed{background:#e8effa;color:#5275a0}.pill.cancelled{background:#f0f1f3;color:#7b8898}
 .drawer{border-top:1px solid var(--line);padding:14px 19px}.list-empty{text-align:center;color:var(--muted);padding:35px 10px}.loading{text-align:center;color:var(--muted);padding:48px}
@@ -66,7 +66,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 26
       <aside class="rightcol">
         <section class="panel"><div class="righthead">Filtrar agendamentos</div><div class="rightbody">
           <input id="search" class="search" type="search" placeholder="Buscar nome do paciente" aria-label="Buscar paciente">
-          <select id="status-filter" class="filter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="pending">Aguardando confirmação</option><option value="confirmed">Confirmados</option><option value="completed">Concluídos</option><option value="cancelled">Cancelados</option></select>
+          <select id="dentist-filter" class="filter" aria-label="Filtrar por dentista"><option value="all">Todos os dentistas</option><option value="Dr. Leonardo Kuribaiashi">Dr. Leonardo Kuribaiashi</option><option value="Dra. Rafaela Miranda">Dra. Rafaela Miranda</option><option value="">Sem dentista definido</option></select><select id="status-filter" class="filter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="pending">Aguardando confirmação</option><option value="confirmed">Confirmados</option><option value="completed">Concluídos</option><option value="cancelled">Cancelados</option></select>
           <div class="legend"><span><b></b>Pendente</span><span class="conf"><b></b>Confirmado</span><span class="done"><b></b>Concluído</span><span class="canc"><b></b>Cancelado</span></div>
         </div></section>
         <section class="panel"><div class="righthead">Próximos atendimentos</div><div class="rightbody upcoming" id="upcoming"></div></section>
@@ -81,8 +81,8 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 26
     <div class="inner">
       <label>Nome do paciente<input name="name" required maxlength="120" autocomplete="off" placeholder="Nome completo"></label>
       <label>Telefone / WhatsApp<input name="phone" required maxlength="25" inputmode="tel" placeholder="(11) 99999-9999"></label>
-      <div class="inline-fields"><label>Data<input name="date" type="date" required></label><label>Horário<select name="time" required id="form-time"></select></label></div>
-      <p class="muted" style="font-size:12px">Avaliações de 60 minutos. Segunda a sábado, das 09h às 03h do dia seguinte. Solicitações requerem confirmação da equipe.</p>
+      <div class="inline-fields"><label>Dentista<select name="dentist" required><option value="">Selecione o dentista</option><option value="Dr. Leonardo Kuribaiashi">Dr. Leonardo Kuribaiashi</option><option value="Dra. Rafaela Miranda">Dra. Rafaela Miranda</option></select></label><label>Procedimento<select name="procedure" required><option value="">Selecione o procedimento</option><option value="Clínico geral">Clínico geral</option><option value="Implante">Implante</option><option value="Endodontia">Endodontia</option><option value="Lentes de porcelana — início">Lentes de porcelana — início</option><option value="Lentes de porcelana — finalização">Lentes de porcelana — finalização</option></select></label></div><div class="inline-fields"><label>Data<input name="date" type="date" required></label><label>Horário<select name="time" required id="form-time"></select></label></div>
+      <p class="muted" style="font-size:12px">Atendimentos de 60 minutos, com início a cada 10 minutos. Segunda a sábado, das 09h às 03h do dia seguinte. Reagendamentos voltam a aguardar confirmação.</p>
       <p class="msg" id="form-message"></p>
     </div><footer><button type="button" class="btn" data-close>Cancelar</button><button class="btn primary" id="form-submit" type="submit">Salvar agendamento</button></footer>
   </form>
@@ -108,9 +108,11 @@ const fmtDay=d=>new Intl.DateTimeFormat('pt-BR',{timeZone:tz,day:'numeric',month
 const weekday=d=>new Intl.DateTimeFormat('pt-BR',{timeZone:tz,weekday:'short'}).format(parseDay(d)).replace('.','');
 const weekdayIdx=d=>parseDay(d).getUTCDay();
 const monday=d=>addDays(d,-((weekdayIdx(d)+6)%7));
-const slots=[...Array.from({length:15},(_,i)=>String(i+9).padStart(2,'0')+':00'),'00:00','01:00','02:00'];
+const slots=[...Array.from({length:90},(_,i)=>String(9+Math.floor(i/6)).padStart(2,'0')+':'+String(i%6*10).padStart(2,'0')),...Array.from({length:13},(_,i)=>String(Math.floor(i/6)).padStart(2,'0')+':'+String(i%6*10).padStart(2,'0'))];
+const dentists=['Dr. Leonardo Kuribaiashi','Dra. Rafaela Miranda'];
+const procedures=['Clínico geral','Implante','Endodontia','Lentes de porcelana — início','Lentes de porcelana — finalização'];
 const statusNames={pending:'Aguardando',confirmed:'Confirmado',completed:'Concluído',cancelled:'Cancelado'};
-let events=[],date=today(),view='week',filter='all',search='',selected=null;
+let events=[],date=today(),view='week',filter='all',search='',selected=null,editing=null,dentistFilter='all';
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const message=t=>{$('page-message').textContent=t};
 function store(){}
@@ -118,7 +120,7 @@ function localDate(e){return dayFmt.format(new Date(e.starts_at))}
 function localTime(e){return hourFmt.format(new Date(e.starts_at))}
 function operationalDay(e){const d=localDate(e),h=Number(localTime(e).slice(0,2));return h<3?addDays(d,-1):d}
 function isOnDay(e,d){return operationalDay(e)===d}
-function filtered(){return events.filter(e=>(filter==='all'||e.status===filter)&&(!search||e.name.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))))}
+function filtered(){return events.filter(e=>(filter==='all'||e.status===filter)&&(dentistFilter==='all'||(e.dentist||'')===dentistFilter)&&(!search||e.name.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))))}
 function firstDay(){return view==='week'?monday(date):date}
 function visibleDays(){return view==='week'?Array.from({length:6},(_,i)=>addDays(firstDay(),i)):[date]}
 function setDate(d){date=d;$('date-input').value=d;render()}
@@ -138,10 +140,13 @@ function render(){
      const cell=node('div',undefined,'slot'+(Number(t.slice(0,2))<3?' overnight':''));cell.title='Criar agendamento: '+d+' às '+t;
      const found=shown.filter(e=>isOnDay(e,d)&&localTime(e)===t).sort((a,b)=>a.name.localeCompare(b.name));
      if(found.length){
-       const e=found[0],item=node('div',undefined,'event '+(e.status||'pending'));item.append(node('strong',e.name),node('small',t+' · '+(statusNames[e.status]||'Pendente')));
-       if(found.length>1)item.append(node('span','+'+(found.length-1),'more'));
-       item.addEventListener('click',ev=>{ev.stopPropagation();openDetails(e)});
-       cell.append(item)
+       for(const e of found){
+         const item=node('div',undefined,'event '+(e.status||'pending'));
+         item.append(node('strong',e.name),node('small',(e.dentist||'Dentista a definir')+' · '+(statusNames[e.status]||'Pendente')));
+         item.title=[e.name,e.dentist||'Dentista a definir',e.procedure||'Procedimento a definir',statusNames[e.status]||'Pendente'].join(' · ');
+         item.addEventListener('click',ev=>{ev.stopPropagation();openDetails(e)});
+         cell.append(item);
+       }
      }else cell.append(node('div','＋','emptyhint'));
      cell.addEventListener('click',()=>openCreate(d,t));row.append(cell)
    }cal.append(row)
@@ -153,26 +158,43 @@ function renderUpcoming(){
  const arr=filtered().filter(e=>e.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
  if(!arr.length){root.append(node('p','Nenhum atendimento para estes filtros.','muted'));return}
  for(const e of arr.slice(0,12)){
-   const c=node('div',undefined,'up-item');c.append(node('div',e.name,'up-name'),node('small',fmtDay(operationalDay(e))+' · '+localTime(e)));
+   const c=node('div',undefined,'up-item');c.append(node('div',e.name,'up-name'),node('small',fmtDay(operationalDay(e))+' · '+localTime(e)+' · '+(e.dentist||'Dentista a definir')+' · '+(e.procedure||'Procedimento a definir')));
    const p=node('span',statusNames[e.status]||'Pendente','pill '+(e.status||'pending'));c.append(p);c.style.cursor='pointer';c.addEventListener('click',()=>openDetails(e));root.append(c)
  }
 }
 function openCreate(d=date,t='09:00'){
  if(Number(t.slice(0,2))<3)d=addDays(d,1);
- $('appointment-form').reset();$('appointment-form').elements.date.value=d;$('appointment-form').elements.time.value=t;$('form-message').textContent='';
- $('appointment-dialog').showModal()
+ editing=null;
+ const form=$('appointment-form');form.reset();form.elements.date.value=d;form.elements.time.value=t;
+ $('new-title').textContent='Novo agendamento';$('form-submit').textContent='Salvar agendamento';$('form-message').textContent='';
+ $('appointment-dialog').showModal();
+}
+function openEdit(e){
+ selected=e;editing=e;
+ const form=$('appointment-form');form.reset();
+ form.elements.name.value=e.name||'';form.elements.phone.value=e.phone||'';
+ form.elements.dentist.value=e.dentist||'';form.elements.procedure.value=e.procedure||'';
+ form.elements.date.value=localDate(e);form.elements.time.value=localTime(e);
+ $('new-title').textContent='Reagendar / editar atendimento';$('form-submit').textContent='Salvar alterações';$('form-message').textContent='';
+ $('details-dialog').close();$('appointment-dialog').showModal();
 }
 function validSlot(d,t){
- const hour=Number(t.slice(0,2)),day=weekdayIdx(d);
- return (day>=1&&day<=6&&hour>=9)||(hour<=2&&day!==1);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{2}:\d{2}$/.test(t))return false;
+ const h=Number(t.slice(0,2)),m=Number(t.slice(3)),day=weekdayIdx(d);
+ return m>=0&&m<60&&m%10===0&&((day>=1&&day<=6&&h>=9&&h<=23)||(day!==1&&(h===0||h===1||(h===2&&m===0))));
 }
 function openDetails(e){
  selected=e;$('detail-title').textContent=e.name;
  const body=$('details-body');body.replaceChildren();
  body.append(node('p','Horário: '+fmtDay(operationalDay(e))+' às '+localTime(e)));
  body.append(node('p','Telefone: '+(e.phone||'Não informado')));
+ body.append(node('p','Dentista: '+(e.dentist||'Não definido')));
+ body.append(node('p','Procedimento: '+(e.procedure||'Não definido')));
+ if(e.reschedule_count)body.append(node('p','Reagendamentos: '+e.reschedule_count));
  body.append(node('p','Situação: '+(statusNames[e.status]||'Aguardando')));
  const tools=node('div',undefined,'statusactions');
+ const editButton=node('button','Reagendar / editar','btn small primary');
+ editButton.addEventListener('click',()=>openEdit(e));tools.append(editButton);
  for(const [value,label] of [['confirmed','Confirmar'],['completed','Concluir'],['cancelled','Cancelar']]){
    if(e.status===value)continue;
    const button=node('button',label,'btn small'+(value==='confirmed'?' primary':''));
@@ -188,7 +210,7 @@ function openDetails(e){
  body.append(tools);$('details-message').textContent='';$('details-dialog').showModal()
 }
 async function fetchLive(){
- const {data,error}=await db.from('appointments').select('id,name,phone,starts_at,status').order('starts_at',{ascending:true}).limit(1000);
+ const {data,error}=await db.from('appointments').select('id,name,phone,starts_at,status,dentist,procedure,reschedule_count,rescheduled_at').order('starts_at',{ascending:true}).limit(1000);
  if(error){message('Não foi possível carregar a agenda. Tente novamente.');events=[];render();return}
  events=data||[];render()
 }
@@ -212,20 +234,34 @@ function showAccessRequired(){
 $('new-appointment').onclick=()=>openCreate();
 $('appointment-form').onsubmit=async ev=>{
  ev.preventDefault();
- const form=ev.currentTarget, fd=new FormData(form),d=fd.get('date'),t=fd.get('time');
- if(!validSlot(d,t)){$('form-message').textContent='Escolha um horário válido: segunda a sábado, de 09h a 03h do dia seguinte.';return}
+ const form=ev.currentTarget,fd=new FormData(form),d=String(fd.get('date')||''),t=String(fd.get('time')||'');
+ if(!validSlot(d,t)){$('form-message').textContent='Escolha um horário válido, de 10 em 10 minutos, dentro do expediente.';return}
  const name=String(fd.get('name')||'').trim(),phone=String(fd.get('phone')||'').trim();
- if(!name||!phone)return;
- const at=d+'T'+t+':00-03:00';
- const submit=$('form-submit');submit.disabled=true;
- if(live){
-   const {data,error}=await db.from('appointments').insert({name,phone,starts_at:at,status:'pending'}).select('id,name,phone,starts_at,status').single();
-   if(error){$('form-message').textContent='Não foi possível salvar. Verifique o horário e as permissões.';submit.disabled=false;return}
-   events.push(data)
- }else{
-   events.push({id:uid(),name,phone,starts_at:at,status:'pending'});store()
+ const dentist=String(fd.get('dentist')||''),procedure=String(fd.get('procedure')||'');
+ if(name.length<2||!/^[0-9+ ()-]{10,25}$/.test(phone)||!dentists.includes(dentist)||!procedures.includes(procedure)){
+   $('form-message').textContent='Confira os dados, o dentista e o procedimento.';return;
  }
- submit.disabled=false;$('appointment-dialog').close();setDate(d);message('Agendamento incluído como pendente de confirmação.')
+ const at=d+'T'+t+':00-03:00';
+ const changedTime=Boolean(editing&&new Date(editing.starts_at).getTime()!==new Date(at).getTime());
+ const payload={name,phone,dentist,procedure,starts_at:at};
+ if(changedTime)payload.status='pending';
+ const wasEditing=Boolean(editing);
+ const submit=$('form-submit');submit.disabled=true;$('form-message').textContent='';
+ try{
+   let result;
+   if(editing){
+     result=await db.from('appointments').update(payload).eq('id',editing.id).select('id').maybeSingle();
+   }else{
+     result=await db.from('appointments').insert({...payload,status:'pending'}).select('id').maybeSingle();
+   }
+   if(result.error||!result.data){
+     $('form-message').textContent=result.error?.message||'Não foi possível salvar. Verifique o horário e tente novamente.';return;
+   }
+   editing=null;$('appointment-dialog').close();setDate(d);await fetchLive();
+   message(wasEditing?(changedTime?'Atendimento reagendado, aguardando nova confirmação.':'Dados do atendimento atualizados.'):'Agendamento registrado, aguardando confirmação.');
+ }catch(err){
+   $('form-message').textContent='Falha na comunicação. Confira a conexão e tente novamente.';
+ }finally{submit.disabled=false}
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const t of slots){const option=node('option',t);option.value=t;$('form-time').append(option)}
@@ -237,6 +273,7 @@ $('view-day').onclick=()=>{view='day';render()};
 $('view-week').onclick=()=>{view='week';render()};
 $('search').oninput=e=>{search=e.target.value.trim();render()};
 $('status-filter').onchange=e=>{filter=e.target.value;render()};
+$('dentist-filter').onchange=e=>{dentistFilter=e.target.value;render()};
 $('nav-summary').onclick=()=>{filter='all';$('status-filter').value=filter;setDate(today());scrollTo({top:0,behavior:'smooth'})};
 $('nav-agenda').onclick=()=>{filter='all';$('status-filter').value=filter;render();$('calendar').scrollIntoView({behavior:'smooth',block:'center'})};
 $('nav-pending-button').onclick=()=>{filter='pending';$('status-filter').value=filter;render();$('calendar').scrollIntoView({behavior:'smooth',block:'center'})};
