@@ -66,6 +66,16 @@ function refresh(){
  if(!count)tInput.replaceChildren(new Option('Sem horários nesta data',''));
 }
 dInput.addEventListener('change',refresh);
+const params=new URLSearchParams(location.search);
+const presetDate=params.get('date'),presetTime=params.get('time');
+if(presetDate&&presetDate>=dInput.min&&presetDate<=dInput.max){
+ dInput.value=presetDate;refresh();
+ if(presetTime&&valid(presetDate,presetTime)){
+   const option=Array.from(tInput.options).find(o=>o.value===presetTime&&!o.disabled);
+   if(option)tInput.value=presetTime;
+ }
+}
+
 $('request').addEventListener('submit',async e=>{
  e.preventDefault();const name=$('name').value.trim(),phone=$('phone').value.trim(),date=dInput.value,selectedTime=tInput.value,dentist=$('dentist').value,procedure=$('procedure').value;
  const msg=$('message');
