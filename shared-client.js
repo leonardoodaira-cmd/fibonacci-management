@@ -1,29 +1,8 @@
 (()=>{
 'use strict';
 const ENDPOINT='https://utgnupyeeofnlwinlbgt.supabase.co/functions/v1/fibonacci-shared';
-const STORE='fib_shared_access_session_v1';
-const keyFromUrl=new URLSearchParams(location.hash.slice(1)).get('acesso')||'';
-let key=keyFromUrl;
-try {
- if(keyFromUrl) {
-   sessionStorage.setItem(STORE,keyFromUrl);
-   localStorage.setItem(STORE,keyFromUrl);
- } else {
-   key=sessionStorage.getItem(STORE)||localStorage.getItem(STORE)||'';
- }
-} catch {
- try {if(!keyFromUrl)key=sessionStorage.getItem(STORE)||'';}catch{}
-}
-if(!/^[A-Za-z0-9_-]{32,200}$/.test(key))key='';
-window.fibonacciHasAccess=Boolean(key);
-window.fibonacciCurrentKey=()=>key;
-document.addEventListener('DOMContentLoaded',()=>{
- if(!key)return;
- for(const a of document.querySelectorAll('a[href]')){
-  const href=a.getAttribute('href')||'';
-  if(/^\/(?:agenda|painel|financeiro)(?:\/)?$/.test(href))a.href=href+'#acesso='+encodeURIComponent(key);
- }
-});
+// Acesso por link, sem chave de acesso. Apenas as tabelas da API operacional são permitidas.
+window.fibonacciHasAccess=true;
 function query(table){
  const q={op:'select',table,payload:null,id:null,offset:0,limit:1000};
  const obj={
@@ -39,11 +18,11 @@ function query(table){
   maybeSingle(){return obj},
   then(resolve,reject){
    const run=async()=>{
-    if(!key)return {data:null,error:{message:'Abra o link completo da Fibonacci, incluindo a chave de acesso.'}};
+
     try{
      const response=await fetch(ENDPOINT,{
       method:'POST',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer',
-      headers:{'Content-Type':'application/json','X-Fibonacci-Access':key},
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify(q)
      });
      const payload=await response.json();
