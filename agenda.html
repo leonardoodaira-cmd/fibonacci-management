@@ -19,7 +19,9 @@
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:0}.panelhead{padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.panelhead h2{font-size:17px;margin:0;font-weight:750}.panelhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.datecontrols{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.datecontrols input{max-width:148px;border:1px solid var(--line);padding:8px 9px;border-radius:9px;background:#fff;color:var(--ink)}.seg{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}.seg button{border:0;background:transparent;padding:6px 11px;border-radius:6px;color:var(--muted);font-weight:650}.seg button.active{background:var(--navy);color:white}
 .calendarwrap{overflow:auto;max-height:72vh}.calendar{min-width:650px}.cal-grid{display:grid;grid-template-columns:74px repeat(var(--days),minmax(0,1fr))}.cal-head{position:sticky;top:0;z-index:1;background:#f9fafc;border-bottom:1px solid var(--line)}.cal-head .day{padding:13px 4px;text-align:center;border-left:1px solid var(--line);color:#728198;font-size:11px}.cal-head .day strong{display:block;font-size:19px;color:#29374c}.cal-head .day.today strong{color:#b2915a}.time-label{padding:11px 10px;text-align:center;color:#95a1b3;font-size:11px;border-bottom:1px solid #edf1f5;min-height:44px}.slot{border-left:1px solid #edf1f5;border-bottom:1px solid #edf1f5;min-height:44px;height:auto;padding:3px;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:3px}.slot:hover{background:#f7f9fc}.slot.overnight{background:#fbfcff}.slot .emptyhint{opacity:0;text-align:center;color:#90a1b7;font-size:11px;margin-top:15px}.slot:hover .emptyhint{opacity:1}.event{height:auto;min-height:36px;width:100%;overflow:hidden;position:relative;z-index:0;border-left:3px solid #dcae65;background:#fff6e6;border-radius:6px;padding:5px 7px;font-size:11px;color:#735729;cursor:pointer}.event strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:11px}.event small{display:block;font-size:10px;opacity:.8}.event.confirmed{background:#e8f8f1;color:#2a7457;border-color:#4ead8c}.event.completed{background:#eaf0fa;color:#456991;border-color:#86a2cc}.event.cancelled{background:#f2f3f5;color:#748296;border-color:#aab5c2;text-decoration:line-through}.event .more{position:absolute;bottom:3px;right:5px;font-size:10px;font-weight:750}
 .rightcol{display:flex;flex-direction:column;gap:18px}.righthead{padding:18px 19px;border-bottom:1px solid var(--line);font-size:16px;font-weight:750}.rightbody{padding:17px 19px}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 10px;outline:0}.search:focus,input:focus,select:focus{border-color:#bd9b67;outline:2px solid #c9ac7d24}.filter{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white;margin:0 0 12px;color:var(--ink)}.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;color:#728097}.legend span{display:flex;align-items:center;gap:7px}.legend b{width:8px;height:8px;border-radius:50%;background:#dfb573}.legend .conf b{background:#4ead8c}.legend .done b{background:#86a2cc}.legend .canc b{background:#aab5c2}
-.upcoming{max-height:470px;overflow:auto}.up-item{padding:12px 0;border-bottom:1px solid #eef1f6}.up-item:last-child{border:0}.up-item .up-name{font-weight:750;font-size:13px}.up-item small{display:block;color:var(--muted);margin:2px 0 7px}.pill{display:inline-flex;align-items:center;border-radius:99px;font-size:10px;padding:4px 8px;font-weight:750;background:#fff3dd;color:#966d2a}.pill.confirmed{background:#e3f5ed;color:#397b60}.pill.completed{background:#e8effa;color:#5275a0}.pill.cancelled{background:#f0f1f3;color:#7b8898}
+.upcoming{max-height:470px;overflow:auto}
+.roster-panel{margin-top:22px}.roster-table-wrap{overflow:auto;max-height:540px}.roster-table{width:100%;border-collapse:collapse;min-width:900px;font-size:12px}.roster-table th{position:sticky;top:0;z-index:1;text-align:left;background:#f6f8fb;color:#56677f;padding:13px 11px;font-size:11px;letter-spacing:.2px;border-bottom:1px solid var(--line)}.roster-table td{padding:12px 11px;border-bottom:1px solid #eef1f5;vertical-align:middle}.roster-table tbody tr:hover{background:#fafbfD}.roster-table .patient-name{font-weight:730;color:#21314a}.roster-table .actions-cell{white-space:nowrap}.roster-table td .pill{white-space:nowrap}.roster-empty{text-align:center;padding:24px;color:var(--muted)}@media(max-width:780px){.roster-panel .panelhead{align-items:flex-start}.roster-panel .actions{width:100%}}
+.up-item{padding:12px 0;border-bottom:1px solid #eef1f6}.up-item:last-child{border:0}.up-item .up-name{font-weight:750;font-size:13px}.up-item small{display:block;color:var(--muted);margin:2px 0 7px}.pill{display:inline-flex;align-items:center;border-radius:99px;font-size:10px;padding:4px 8px;font-weight:750;background:#fff3dd;color:#966d2a}.pill.confirmed{background:#e3f5ed;color:#397b60}.pill.completed{background:#e8effa;color:#5275a0}.pill.cancelled{background:#f0f1f3;color:#7b8898}
 .drawer{border-top:1px solid var(--line);padding:14px 19px}.list-empty{text-align:center;color:var(--muted);padding:35px 10px}.loading{text-align:center;color:var(--muted);padding:48px}
 dialog{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 26px 90px #12254240;width:min(490px,calc(100% - 26px));max-height:90vh}dialog::backdrop{background:#0a162a8c}dialog h2{font-size:23px;margin:0}dialog header{padding:23px 26px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between}dialog .inner{padding:23px 26px}dialog label{display:block;font-weight:650;font-size:12px;color:#56657d;margin-bottom:13px}dialog input,dialog select{display:block;width:100%;padding:11px;border:1px solid #d9e0e8;border-radius:9px;margin-top:5px;background:#fff;color:var(--ink)}dialog .inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog footer{padding:16px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.close{font-size:22px;border:0;background:none;color:#8592a5;padding:0 4px}.detail{line-height:1.7}.detail p{margin:4px 0}.detail .statusactions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}.msg{font-size:13px;min-height:18px;color:#8d6132;padding:5px 0}.muted{color:var(--muted)}.spacer{flex:1}
 @media(max-width:1150px){.workspace{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -72,6 +74,18 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 26
         <section class="panel"><div class="righthead">Próximos atendimentos</div><div class="rightbody upcoming" id="upcoming"></div></section>
       </aside>
     </div>
+    <section class="panel roster-panel" id="roster-panel" aria-labelledby="roster-title">
+      <div class="panelhead">
+        <div><h2 id="roster-title">Planilha de pacientes agendados</h2><p id="roster-subtitle">Lista de agendamentos cadastrados, preservando os nomes e horários originais</p></div>
+        <div class="actions"><button class="btn small" id="refresh-roster" type="button">↻ Atualizar</button><button class="btn small" id="download-roster" type="button">↓ Exportar CSV</button></div>
+      </div>
+      <div class="roster-table-wrap">
+        <table class="roster-table">
+          <thead><tr><th>Data</th><th>Hora</th><th>Paciente</th><th>Telefone</th><th>Dentista</th><th>Procedimento</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody id="roster-body"><tr><td colspan="8" class="roster-empty">Carregando os agendamentos...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
     <p id="page-message" role="status" class="msg"></p>
   </div>
 </main>
@@ -151,7 +165,7 @@ function render(){
      cell.addEventListener('click',()=>openCreate(d,t));row.append(cell)
    }cal.append(row)
  }
- renderUpcoming();
+ renderUpcoming();renderRoster();
 }
 function renderUpcoming(){
  const root=$('upcoming');root.replaceChildren();
@@ -161,6 +175,49 @@ function renderUpcoming(){
    const c=node('div',undefined,'up-item');c.append(node('div',e.name,'up-name'),node('small',fmtDay(operationalDay(e))+' · '+localTime(e)+' · '+(e.dentist||'Dentista a definir')+' · '+(e.procedure||'Procedimento a definir')));
    const p=node('span',statusNames[e.status]||'Pendente','pill '+(e.status||'pending'));c.append(p);c.style.cursor='pointer';c.addEventListener('click',()=>openDetails(e));root.append(c)
  }
+}
+function rosterItems(){
+ return [...filtered()].sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)||a.name.localeCompare(b.name,'pt-BR'));
+}
+function renderRoster(){
+ const tbody=$('roster-body');tbody.replaceChildren();
+ const arr=rosterItems();
+ $('roster-subtitle').textContent=arr.length+' agendamento(s) na lista · dados originais sincronizados na nuvem';
+ if(!arr.length){
+   const tr=node('tr');const td=node('td','Nenhum agendamento encontrado para os filtros selecionados.','roster-empty');
+   td.colSpan=8;tr.append(td);tbody.append(tr);return;
+ }
+ for(const e of arr){
+   const tr=node('tr');
+   const values=[localDate(e).split('-').reverse().join('/'),localTime(e),e.name||'Paciente não informado',
+     e.phone||'—',e.dentist||'Não definido',e.procedure||'Não definido'];
+   for(let i=0;i<values.length;i++){
+     const td=node('td',values[i],i===2?'patient-name':'');
+     tr.append(td);
+   }
+   const status=node('td');status.append(node('span',statusNames[e.status]||'Aguardando','pill '+(e.status||'pending')));
+   tr.append(status);
+   const action=node('td',undefined,'actions-cell');
+   const details=node('button','Detalhes','btn small');details.type='button';details.onclick=()=>openDetails(e);
+   const edit=node('button','Editar','btn small primary');edit.type='button';edit.style.marginLeft='6px';edit.onclick=()=>openEdit(e);
+   action.append(details,edit);tr.append(action);tbody.append(tr);
+ }
+}
+function exportRoster(){
+ const headers=['Data','Horário','Paciente','Telefone','Dentista','Procedimento','Situação'];
+ const rows=rosterItems().map(e=>[
+   localDate(e).split('-').reverse().join('/'),localTime(e),e.name||'',e.phone||'',
+   e.dentist||'',e.procedure||'',statusNames[e.status]||e.status||''
+ ]);
+ const safe=v=>{
+   let x=String(v??'');
+   if(/^[=+@\-\t\r]/.test(x))x="'"+x;
+   return '"'+x.replaceAll('"','""')+'"';
+ };
+ const csv='\ufeff'+[headers,...rows].map(row=>row.map(safe).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='fibonacci_agendamentos_'+today()+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function openCreate(d=date,t='09:00'){
  if(Number(t.slice(0,2))<3)d=addDays(d,1);
@@ -211,7 +268,7 @@ function openDetails(e){
 }
 async function fetchLive(){
  const {data,error}=await db.from('appointments').select('id,name,phone,starts_at,status,dentist,procedure,reschedule_count,rescheduled_at').order('starts_at',{ascending:true}).limit(1000);
- if(error){message('Não foi possível carregar a agenda. Tente novamente.');events=[];render();return}
+ if(error){message('Não foi possível atualizar a agenda. Os agendamentos previamente carregados continuam visíveis.');return}
  events=data||[];render()
 }
 async function start(){
@@ -232,6 +289,8 @@ function showAccessRequired(){
  const a=node('a','Entrar com e-mail','btn primary');a.href='/entrar';s.append(a);content.append(s)
 }
 $('new-appointment').onclick=()=>openCreate();
+$('refresh-roster').onclick=fetchLive;
+$('download-roster').onclick=exportRoster;
 $('appointment-form').onsubmit=async ev=>{
  ev.preventDefault();
  const form=ev.currentTarget,fd=new FormData(form),d=String(fd.get('date')||''),t=String(fd.get('time')||'');
