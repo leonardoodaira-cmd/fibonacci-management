@@ -14,19 +14,40 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 .btn{background:#fff;border:1px solid var(--border);border-radius:9px;color:var(--ink);padding:10px 14px;font-weight:670;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#f7f9fb}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.primary:hover{background:#233a5a}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
 .notice{font-size:12px;color:#725c32;background:#fff9ee;border:1px solid #eee1c6;border-radius:10px;padding:12px 16px;margin-bottom:19px}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:13px;margin-bottom:20px}.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:16px 18px}.stat .label{font-size:11px;color:var(--muted)}.stat .value{font-size:23px;letter-spacing:-.6px;font-weight:750;margin-top:8px;white-space:nowrap}.stat .detail{font-size:10px;color:#9da7b7;margin-top:5px}
-.panel{background:white;border:1px solid var(--border);border-radius:14px;margin:0 0 20px;overflow:hidden;box-shadow:0 9px 30px #1f304408}.panelhead{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}.panelhead h2{font-size:17px;margin:0}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--border);background:#fff;border-radius:9px;padding:10px 12px;color:var(--ink)}.filters input{min-width:210px}.tablewrap{overflow:auto;max-height:70vh}.ledger{min-width:1350px;width:100%;border-collapse:collapse;font-size:12px}.ledger th{position:sticky;top:0;z-index:2;background:#f7f9fc;text-align:left;color:#66768d;padding:13px 10px;white-space:nowrap;font-size:11px;border-bottom:1px solid var(--border)}.ledger td{padding:12px 10px;border-bottom:1px solid #edf0f5;vertical-align:middle}.ledger tbody tr:hover{background:#fafbfe}.ledger .name{font-weight:750;font-size:13px;min-width:130px}.ledger td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ledger .note{max-width:230px;min-width:130px;white-space:normal;color:#6e7b90}.ledger .buttons{display:flex;gap:5px}.status{padding:4px 8px;display:inline-block;border-radius:50px;background:#f4ead9;color:#8b6729;font-weight:680;font-size:11px;white-space:nowrap}.status.paid{background:#e4f3ea;color:#3d8160}.status.due{background:#fce9e7;color:#a64f48}.warning{display:block;color:#ae6045;font-weight:700;font-size:10px;margin-top:4px}.muted{color:#8c98a9}.empty{text-align:center;padding:30px;color:var(--muted)}.foot{padding:15px 19px;color:#8491a4;font-size:11px;border-top:1px solid var(--border)}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;margin:0 0 20px;overflow:hidden;box-shadow:0 9px 30px #1f304408}.panelhead{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}.panelhead h2{font-size:17px;margin:0}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--border);background:#fff;border-radius:9px;padding:10px 12px;color:var(--ink)}.filters input{min-width:210px}.tablewrap{overflow:auto;max-height:70vh}.ledger{min-width:1350px;width:100%;border-collapse:collapse;font-size:12px}.ledger th{position:sticky;top:0;z-index:2;background:#f7f9fc;text-align:left;color:#66768d;padding:13px 10px;white-space:nowrap;font-size:11px;border-bottom:1px solid var(--border)}.ledger td{padding:12px 10px;border-bottom:1px solid #edf0f5;vertical-align:middle}.ledger tbody tr:hover{background:#fafbfe}.ledger .name{font-weight:750;font-size:13px;min-width:130px}.ledger td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ledger .note{max-width:230px;min-width:130px;white-space:normal;color:#6e7b90}.ledger .buttons{display:flex;gap:5px}.status{padding:4px 8px;display:inline-block;border-radius:50px;background:#f4ead9;color:#8b6729;font-weight:680;font-size:11px;white-space:nowrap}.status.paid{background:#e4f3ea;color:#3d8160}.status.due{background:#fff0b2;color:#7a5b00}
+.status.on-time{background:#e4f7eb;color:#237545;border:1px solid #b7e2c6}
+.status.overdue{background:#fff0b4;color:#775800;border:1px solid #e7cc72}
+.status.legal{background:#f9dcdb;color:#922e32;border:1px solid #e9acb0}
+.status.unknown{background:#edf1f5;color:#647386;border:1px solid #dce3ea}
+.ledger tbody tr.row-on-time{background:#f3fcf6}.ledger tbody tr.row-on-time:hover{background:#e7f8ec}
+.ledger tbody tr.row-overdue{background:#fffaf0}.ledger tbody tr.row-overdue:hover{background:#fff1cf}
+.ledger tbody tr.row-legal{background:#fdf1f0}.ledger tbody tr.row-legal:hover{background:#fbe4e3}
+.ledger tbody tr.row-unknown{background:#f8fafc}.ledger tbody tr.row-unknown:hover{background:#eef2f6}
+.ledger tbody tr.row-on-time td:first-child{box-shadow:inset 4px 0 0 #51a976}
+.ledger tbody tr.row-overdue td:first-child{box-shadow:inset 4px 0 0 #e2bd48}
+.ledger tbody tr.row-legal td:first-child{box-shadow:inset 4px 0 0 #c65259}
+.ledger tbody tr.row-unknown td:first-child{box-shadow:inset 4px 0 0 #acb7c7}
+.status-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.status-filter{border:1px solid var(--border);border-radius:12px;text-align:left;padding:15px 18px;background:#fff;color:var(--ink)}
+.status-filter:focus-visible{outline:3px solid #29486c99;outline-offset:2px}
+.status-filter strong{display:block;font-size:12px}.status-filter .count{display:block;font-size:25px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.status-filter.green{border-left:5px solid #4fa773;background:#f5fcf6}.status-filter.yellow{border-left:5px solid #e3bd49;background:#fffbec}
+.status-filter.red{border-left:5px solid #c9535a;background:#fdf1f1}.status-filter.gray{border-left:5px solid #a6b1c0;background:#f8fafc}
+.status-filter.selected{outline:2px solid #203954;outline-offset:2px}
+.status-filter[aria-pressed=true] strong::after{content:" · filtrando";font-size:10px;font-weight:500}
+.warning{display:block;color:#ae6045;font-weight:700;font-size:10px;margin-top:4px}.muted{color:#8c98a9}.empty{text-align:center;padding:30px;color:var(--muted)}.foot{padding:15px 19px;color:#8491a4;font-size:11px;border-top:1px solid var(--border)}
 .templates{padding:19px 20px}.templates details{border:1px solid var(--border);border-radius:10px;margin:9px 0;padding:12px 14px}.templates summary{cursor:pointer;font-weight:700}.templates pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 inherit;color:#506075;background:#fafbfc;border-radius:8px;padding:14px}.templates .btn{margin-top:2px}
 .msg{min-height:24px;color:#826735;font-size:12px;padding:0 1px;margin:8px 0}dialog{border:1px solid var(--border);padding:0;border-radius:15px;width:min(570px,calc(100% - 24px));max-height:90vh;box-shadow:0 24px 80px #1020393c}dialog::backdrop{background:#0d1b2f99}dialog header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:22px 25px;border-bottom:1px solid var(--border)}dialog h2{margin:4px 0 0;font-size:21px}dialog .body{padding:20px 25px;overflow:auto;max-height:65vh}dialog footer{border-top:1px solid var(--border);padding:16px 25px;display:flex;justify-content:flex-end;gap:8px}dialog .close{background:none;border:0;font-size:25px;color:#8190a4}dialog label{display:block;font-size:12px;font-weight:700;color:#52627c;margin:0 0 12px}dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:5px;border-radius:9px;border:1px solid #d9e1e9;padding:11px 12px;color:var(--ink);background:#fff}dialog textarea{resize:vertical;min-height:80px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.history{max-height:240px;overflow:auto;margin-top:10px}.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}.entry small{display:block;color:var(--muted)}.danger{color:#a94c47}.helper{font-size:12px;color:var(--muted)}.hide{display:none!important}
-@media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:730px){.shell{display:block}.sidebar{padding:12px 13px;gap:9px}.brand{padding-bottom:8px}.side-title,.sidefoot{display:none}.nav{flex-direction:row;overflow:auto}.nav a{white-space:nowrap;font-size:12px;padding:8px 9px}.top{height:auto;padding:12px 17px}.content{padding:23px 12px}.head h1{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat .value{font-size:20px}.panelhead{padding:13px}.filters{width:100%}.filters input,.filters select{flex:1;min-width:120px}.two{grid-template-columns:1fr}}
+@media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.status-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:730px){.shell{display:block}.sidebar{padding:12px 13px;gap:9px}.brand{padding-bottom:8px}.side-title,.sidefoot{display:none}.nav{flex-direction:row;overflow:auto}.nav a{white-space:nowrap;font-size:12px;padding:8px 9px}.top{height:auto;padding:12px 17px}.content{padding:23px 12px}.head h1{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat .value{font-size:20px}.panelhead{padding:13px}.filters{width:100%}.filters input,.filters select{flex:1;min-width:120px}.two{grid-template-columns:1fr}.status-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.status-filter{padding:12px 13px}}
 </style></head>
 <body><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark">F</div><div><b>FIBONACCI</b><small>MANAGEMENT</small></div></div>
 <div class="side-title">GESTÃO DA CLÍNICA</div>
 <nav class="nav"><a href="/agenda">▦ Agenda da equipe</a><a href="/financeiro">▤ Financeiro e boletos</a><a class="active" href="/pagamentos">≡ Planilha de pagamentos</a></nav>
 <div class="sidefoot">Dados sincronizados na nuvem.<p>Somente compartilhe o endereço operacional com a equipe.</p>Fibonacci Ateliê Dental</div></aside>
 <main class="main"><div class="top"><div class="crumb">Fibonacci › Gestão › <strong>Planilha de pagamentos</strong></div><span class="pill">ACESSO POR LINK</span></div>
-<div class="content"><div class="head"><div><div class="eyebrow">CONTROLE FINANCEIRO · EXCEL IMPORTADO</div><h1>Planilha de pagamentos</h1><p class="sub">Cobranças, pagamentos, saldos, próximas datas e observações dos pacientes.</p></div>
+<div class="content"><div class="head"><div><div class="eyebrow">CONTROLE FINANCEIRO · EXCEL IMPORTADO</div><h1>Planilha de pagamentos</h1><p class="sub">Cobranças organizadas por vencimento, situação jurídica, pagamentos e observações.</p></div>
 <div class="actions"><button class="btn" id="reload">↻ Atualizar</button><button class="btn" id="download">↓ Exportar CSV</button><button class="btn primary" id="add">＋ Novo registro</button></div></div>
-<div class="notice"><strong>Importação histórica:</strong> valores e situações foram preservados como estavam no Excel. O saldo informado e o saldo calculado são exibidos separadamente. Novos recebimentos são registrados em histórico próprio, sem modificar os números originais. Qualquer pessoa com o link pode editar esta planilha.</div>
+<div class="notice"><strong>Importação histórica:</strong> valores e situações foram preservados como estavam no Excel. O saldo informado e o saldo calculado são exibidos separadamente. Os saldos originais do Excel são mantidos para conferência. A situação de cobrança é calculada automaticamente pela data; a negativação só é registrada manualmente. Qualquer pessoa com o link pode editar esta planilha.</div>
 <section class="stats">
 <div class="stat"><div class="label">Total contratado</div><div class="value" id="sum-total">—</div><div class="detail">Valores cadastrados na planilha</div></div>
 <div class="stat"><div class="label">Total recebido</div><div class="value" id="sum-paid">—</div><div class="detail">Excel + novos recebimentos</div></div>
@@ -34,18 +55,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoratio
 <div class="stat"><div class="label">Cobranças vencidas</div><div class="value" id="sum-overdue">—</div><div class="detail">Pelo próximo vencimento registrado</div></div>
 <div class="stat"><div class="label">Divergências Excel</div><div class="value" id="sum-diff">—</div><div class="detail">Saldo informado ≠ calculado</div></div>
 </section>
+<section class="status-filters" aria-label="Filtros por situação de cobrança">
+<button class="status-filter green" type="button" data-class="em_dia" aria-pressed="false"><strong>Em dia / quitados</strong><span class="count" id="count-on-time">—</span></button>
+<button class="status-filter yellow" type="button" data-class="atrasado" aria-pressed="false"><strong>Atrasados / inadimplentes</strong><span class="count" id="count-overdue">—</span></button>
+<button class="status-filter red" type="button" data-class="juridico" aria-pressed="false"><strong>Jurídico · já negativados</strong><span class="count" id="count-legal">—</span></button>
+<button class="status-filter gray" type="button" data-class="sem_data" aria-pressed="false"><strong>Sem data de cobrança</strong><span class="count" id="count-unknown">—</span></button>
+</section>
 <section class="panel"><div class="panelhead"><div><h2>Pagamentos e cobranças</h2><p id="row-count">Carregando registros...</p></div>
 <div class="filters"><input id="search" type="search" aria-label="Buscar paciente" placeholder="Buscar paciente ou observação">
-<select id="filter" aria-label="Filtrar registros"><option value="all">Todos os registros</option><option value="due">Com saldo</option><option value="late">Cobrança vencida</option><option value="diff">Com divergência</option><option value="PAGO">Situação: PAGO</option><option value="AGUARDANDO">Situação: AGUARDANDO</option><option value="DEVENDO">Situação: DEVENDO</option></select></div></div>
-<div class="tablewrap"><table class="ledger"><thead><tr><th>Próxima cobrança</th><th>Paciente</th><th>Valor contratado</th><th>Pago no Excel</th><th>Recebimentos novos</th><th>Total recebido</th><th>Saldo do Excel</th><th>Saldo calculado</th><th>Situação</th><th>Anotações</th><th>Ações</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="empty">Carregando dados...</td></tr></tbody></table></div>
-<div class="foot">O saldo calculado usa os pagamentos registrados. O saldo informado no Excel permanece destacado para conferência. Novos lançamentos não alteram automaticamente o campo de situação original.</div></section>
+<select id="filter" aria-label="Filtrar registros">
+<option value="all">Todos os registros</option>
+<option value="em_dia">Em dia / quitados (verde)</option>
+<option value="atrasado">Atrasados / inadimplentes (amarelo)</option>
+<option value="juridico">Jurídico · negativados (vermelho)</option>
+<option value="sem_data">Sem vencimento cadastrado (cinza)</option>
+<option value="due">Todos com saldo em aberto</option>
+<option value="late">Todos com vencimento passado, exceto jurídico</option>
+<option value="diff">Com divergência de saldo</option>
+<option value="PAGO">Situação original: PAGO</option>
+<option value="AGUARDANDO">Situação original: AGUARDANDO</option>
+<option value="DEVENDO">Situação original: DEVENDO</option>
+</select></div></div>
+<div class="tablewrap"><table class="ledger"><thead><tr><th>Próxima cobrança</th><th>Paciente</th><th>Valor contratado</th><th>Pago no Excel</th><th>Recebimentos novos</th><th>Total recebido</th><th>Saldo do Excel</th><th>Saldo calculado</th><th>Classificação da cobrança</th><th>Anotações</th><th>Ações</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="empty">Carregando dados...</td></tr></tbody></table></div>
+<div class="foot">Verde: em dia ou quitado; amarelo: data de cobrança vencida com saldo; vermelho: setor jurídico já negativado (registro manual); cinza: sem vencimento. As cores são atualizadas por data, sem negativação automática. O saldo original do Excel permanece disponível.</div></section>
 <section class="panel"><div class="panelhead"><div><h2>Modelos de cobrança do Excel</h2><p>Mensagens originais da aba “Devedores”, disponíveis para consulta e cópia.</p></div></div><div class="templates" id="templates"></div></section>
 <p class="msg" id="message" role="status"></p>
 </div></main></div>
 <dialog id="edit-dialog"><form id="edit-form"><header><div><div class="eyebrow">PLANILHA DE PAGAMENTOS</div><h2 id="edit-title">Cadastrar registro</h2></div><button class="close" type="button" data-close aria-label="Fechar">×</button></header>
 <div class="body"><label>Paciente<input name="patient_name" required maxlength="120" placeholder="Nome do paciente"></label>
 <div class="two"><label>Próxima cobrança<input type="date" name="next_collection_date"></label>
-<label>Situação<select name="payment_status"><option>PAGO</option><option selected>AGUARDANDO</option><option>DEVENDO</option><option>REGULAR</option><option>ATRASADO</option><option value="COBRANÇA JUDICIAL">COBRANÇA JUDICIAL</option></select></label></div>
+<label>Situação original do Excel<select name="payment_status"><option>PAGO</option><option selected>AGUARDANDO</option><option>DEVENDO</option><option>REGULAR</option><option>ATRASADO</option><option value="COBRANÇA JUDICIAL">COBRANÇA JUDICIAL</option></select></label></div>
+<label>Setor jurídico / negativação confirmada
+<select name="collection_stage"><option value="AUTOMATICO">Não · classificar automaticamente pelo vencimento</option>
+<option value="JURIDICO_NEGATIVADO">Sim · jurídico, já negativado</option></select>
+</label>
+<p class="helper">Marque “jurídico, já negativado” somente quando a negativação estiver confirmada. O sistema não faz negativação automática.</p>
 <div class="two"><label>Valor contratado (R$)<input type="number" name="contracted_amount" min="0" max="99999999" step=".01" required></label>
 <label>Valor pago no histórico (R$)<input type="number" name="paid_amount" min="0" max="99999999" step=".01" placeholder="Não informado"></label></div>
 <label>Saldo informado na planilha original (R$)<input type="number" name="reported_balance" min="0" max="99999999" step=".01" placeholder="Não informado"></label>
@@ -81,12 +125,31 @@ const totalPaid=r=>round((Number(r.paid_amount)||0)+newMoney(r));
 const computedBalance=r=>round(Number(r.contracted_amount)-totalPaid(r));
 const excelBalance=r=>r.reported_balance==null?null:round(Number(r.reported_balance)-newMoney(r));
 const divergent=r=>r.reported_balance!=null&&r.paid_amount!=null&&Math.abs(Number(r.contracted_amount)-Number(r.paid_amount)-Number(r.reported_balance))>0.009;
-const overdue=r=>Boolean(r.next_collection_date&&r.next_collection_date<today()&&computedBalance(r)>0.009);
+const daysLate=r=>{
+ if(!r.next_collection_date)return 0;
+ return Math.max(0,Math.round((Date.parse(today()+'T12:00:00Z')-Date.parse(r.next_collection_date+'T12:00:00Z'))/86400000));
+};
+const classOf=r=>{
+ if(r.collection_stage==='JURIDICO_NEGATIVADO')return 'juridico';
+ if(computedBalance(r)<=.009)return 'em_dia';
+ if(!r.next_collection_date)return 'sem_data';
+ return r.next_collection_date<today()?'atrasado':'em_dia';
+};
+const labelOf=r=>{
+ const cat=classOf(r);
+ if(cat==='juridico')return 'Jurídico · negativado';
+ if(computedBalance(r)<=.009)return 'Quitado';
+ if(cat==='atrasado')return 'Atrasado · '+daysLate(r)+' dia'+(daysLate(r)===1?'':'s');
+ if(cat==='sem_data')return 'Sem vencimento';
+ return 'Em dia';
+};
+const categoryCSS=cat=>({em_dia:'on-time',atrasado:'overdue',juridico:'legal',sem_data:'unknown'})[cat]||'unknown';
+const overdue=r=>classOf(r)==='atrasado';
 function visible(){
  return records.filter(r=>{
   const hit=!search||(r.patient_name+' '+(r.notes||'')).toLocaleLowerCase('pt-BR').includes(search);
   const yes=filter==='all'||filter==='due'&&computedBalance(r)>.009||
-  filter==='late'&&overdue(r)||filter==='diff'&&divergent(r)||filter===r.payment_status;
+  filter==='late'&&overdue(r)||filter==='diff'&&divergent(r)||filter===r.payment_status||filter===classOf(r);
   return hit&&yes;
  }).sort((a,b)=>(a.next_collection_date||'9999').localeCompare(b.next_collection_date||'9999')||a.patient_name.localeCompare(b.patient_name,'pt-BR'));
 }
@@ -97,6 +160,15 @@ function updateSummary(){
  $('sum-balance').textContent=money(sum(computedBalance));
  $('sum-overdue').textContent=String(records.filter(overdue).length);
  $('sum-diff').textContent=String(records.filter(divergent).length);
+ $('count-on-time').textContent=String(records.filter(r=>classOf(r)==='em_dia').length);
+ $('count-overdue').textContent=String(records.filter(r=>classOf(r)==='atrasado').length);
+ $('count-legal').textContent=String(records.filter(r=>classOf(r)==='juridico').length);
+ $('count-unknown').textContent=String(records.filter(r=>classOf(r)==='sem_data').length);
+ document.querySelectorAll('[data-class]').forEach(b=>{
+  const chosen=filter===b.dataset.class;
+  b.classList.toggle('selected',chosen);
+  b.setAttribute('aria-pressed',String(chosen));
+ });
 }
 function addTextCell(tr,v,cls){
  const td=element('td',v,cls);tr.append(td);return td;
@@ -111,7 +183,7 @@ function render(){
  const root=$('rows');root.replaceChildren();
  if(!list.length){const tr=element('tr');const cell=element('td','Nenhum registro encontrado.','empty');cell.colSpan=11;tr.append(cell);root.append(tr);return;}
  for(const r of list){
-  const tr=element('tr');
+  const tr=element('tr',null,'row-'+categoryCSS(classOf(r)));
   const d=addTextCell(tr,fmtDate(r.next_collection_date));
   if(overdue(r)){d.append(element('small','Cobrança vencida','warning'));}
   const n=addTextCell(tr,r.patient_name,'name');
@@ -124,7 +196,8 @@ function render(){
   const calculated=addTextCell(tr,money(computedBalance(r)),'num');
   if(divergent(r))calculated.append(element('small','Divergente do Excel','warning'));
   const st=addTextCell(tr);
-  st.append(element('span',r.payment_status||'AGUARDANDO','status '+(r.payment_status==='PAGO'?'paid':r.payment_status==='DEVENDO'?'due':'')));
+  st.append(element('span',labelOf(r),'status '+categoryCSS(classOf(r))));
+  st.append(element('small','Excel: '+(r.payment_status||'—'),'muted'));
   addTextCell(tr,r.notes||'—','note');
   const td=addTextCell(tr,null);const buttons=element('div',null,'buttons');
   buttons.append(rowButton('Receber',()=>openReceipt(r),true),rowButton('Editar',()=>openEdit(r),false));
@@ -152,7 +225,7 @@ function openEdit(r){
  const f=$('edit-form');f.reset();
  $('edit-title').textContent=r?'Editar pagamento · '+r.patient_name:'Novo registro na planilha';
  if(r){
-  for(const key of ['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','notes']){
+  for(const key of ['patient_name','next_collection_date','contracted_amount','paid_amount','reported_balance','payment_status','collection_stage','notes']){
    f.elements[key].value=r[key]==null?'':String(r[key]);
   }
  }
@@ -166,14 +239,14 @@ $('edit-form').onsubmit=async event=>{
  const total=Number(raw.contracted_amount);
  const paid=raw.paid_amount===''?null:Number(raw.paid_amount);
  const balance=raw.reported_balance===''?null:Number(raw.reported_balance);
- const status=raw.payment_status;
+ const status=raw.payment_status,stage=raw.collection_stage;
  if(patient_name.length<2||!Number.isFinite(total)||total<0||
    (paid!==null&&(!Number.isFinite(paid)||paid<0))||
-   (balance!==null&&(!Number.isFinite(balance)||balance<0))||!allowedStatuses.includes(status)){
+   (balance!==null&&(!Number.isFinite(balance)||balance<0))||!allowedStatuses.includes(status)||!['AUTOMATICO','JURIDICO_NEGATIVADO'].includes(stage)){
    $('edit-message').textContent='Confira nome, valores e situação.';return;
  }
  const payload={patient_name,contracted_amount:total,paid_amount:paid,reported_balance:balance,
-    next_collection_date:raw.next_collection_date||null,payment_status:status,notes:raw.notes||null};
+    next_collection_date:raw.next_collection_date||null,payment_status:status,collection_stage:stage,notes:raw.notes||null};
  b.disabled=true;$('edit-message').textContent='';
  try{
   const q=editId?db.from('fibonacci_payment_sheet').update(payload).eq('id',editId):
@@ -230,10 +303,10 @@ $('receipt-form').onsubmit=async ev=>{
  }catch(e){$('receipt-message').textContent=e.message||'Falha ao salvar.';}finally{b.disabled=false;}
 };
 function exportCSV(){
- const headers=['Origem linha','Próxima cobrança','Paciente','Valor contratado','Pago no Excel','Novos recebimentos','Total recebido','Saldo informado Excel atualizado','Saldo calculado','Situação','Anotações','Divergência'];
+ const headers=['Origem linha','Próxima cobrança','Paciente','Valor contratado','Pago no Excel','Novos recebimentos','Total recebido','Saldo informado Excel atualizado','Saldo calculado','Classificação atual','Dias de atraso','Situação Excel','Jurídico negativado','Anotações','Divergência'];
  const rows=visible().map(r=>[r.source_row||'',r.next_collection_date||'',r.patient_name,
  r.contracted_amount,r.paid_amount==null?'':r.paid_amount,newMoney(r),totalPaid(r),
- excelBalance(r)==null?'':excelBalance(r),computedBalance(r),r.payment_status,r.notes||'',divergent(r)?'SIM':'']);
+ excelBalance(r)==null?'':excelBalance(r),computedBalance(r),labelOf(r),daysLate(r),r.payment_status,r.collection_stage==='JURIDICO_NEGATIVADO'?'SIM':'NÃO',r.notes||'',divergent(r)?'SIM':'']);
  const safe=v=>{
   let s=String(v==null?'':v);
   if(/^[=+\-@\t\r]/.test(s))s="'"+s;
@@ -259,6 +332,12 @@ $('reload').onclick=refresh;
 $('download').onclick=exportCSV;
 $('search').oninput=e=>{search=e.target.value.trim().toLocaleLowerCase('pt-BR');render()};
 $('filter').onchange=e=>{filter=e.target.value;render()};
+document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{
+ filter=filter===b.dataset.class?'all':b.dataset.class;
+ $('filter').value=filter;
+ render();
+ document.getElementById('rows').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'});
+});
 renderTemplates();refresh();setInterval(refresh,60000);
 })();
 </script></body></html>
