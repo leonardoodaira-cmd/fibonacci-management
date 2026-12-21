@@ -11,6 +11,10 @@
     {
       "source": "/financeiro",
       "destination": "/financeiro-aberto.html"
+    },
+    {
+      "source": "/pagamentos",
+      "destination": "/pagamentos.html"
     }
   ],
   "headers": [
