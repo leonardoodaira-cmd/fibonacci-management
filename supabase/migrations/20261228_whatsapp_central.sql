@@ -70,7 +70,8 @@ revoke all on public.wa_departments, public.wa_memberships,
   public.wa_conversations, public.wa_messages from authenticated;
 grant select on public.wa_departments to authenticated;
 grant select, insert, update, delete on public.wa_memberships to authenticated;
-grant select, update on public.wa_conversations to authenticated;
+grant select on public.wa_conversations to authenticated;
+grant update (department_slug, assigned_to, status) on public.wa_conversations to authenticated;
 grant select on public.wa_messages to authenticated;
 
 -- Verificação de administrador em staff, que possui entrada por usuário autenticado.
