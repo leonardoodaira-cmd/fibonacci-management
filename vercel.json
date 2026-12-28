@@ -15,6 +15,10 @@
     {
       "source": "/pagamentos",
       "destination": "/pagamentos.html"
+    },
+    {
+      "source": "/whatsapp",
+      "destination": "/whatsapp.html"
     }
   ],
   "headers": [
