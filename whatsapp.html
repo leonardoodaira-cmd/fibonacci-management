@@ -14,68 +14,71 @@ main{min-width:0}.top{height:73px;background:#fff;display:flex;align-items:cente
 </head><body>
 <div class="shell"><aside class="side"><div class="brand"><span class="mark">F</span><div><b>FIBONACCI</b><small>MANAGEMENT</small></div></div>
 <nav class="nav"><a href="/agenda">▦ Agenda</a><a href="/financeiro">▤ Financeiro</a><a href="/pagamentos">≡ Pagamentos</a><a class="active" href="/whatsapp">◉ Central WhatsApp</a></nav>
-<div class="sidefoot">Central de atendimento exclusiva para funcionários autenticados.</div></aside>
-<main><div class="top"><strong>Central de atendimento</strong><span class="chip" id="userlabel">Acesso restrito</span></div>
-<div class="content"><div id="loginbox" class="access hide"><h1>Acesso individual</h1><p class="muted">Entre com seu e-mail autorizado para acessar somente os setores permitidos.</p>
-<form id="loginform"><label>E-mail profissional<input type="email" name="email" required autocomplete="email" placeholder="equipe@exemplo.com"></label><button class="btn primary">Enviar link de acesso</button></form><p id="loginmsg" class="footer" role="status"></p></div>
-<div id="workspace" class="hide"><div class="head"><div><div class="eyebrow">ATENDIMENTO UNIFICADO</div><h1>Central WhatsApp</h1><span class="muted">Um único número · Filas por setor · Histórico protegido</span></div><div class="ctl"><button class="btn" id="refresh">Atualizar</button><button class="btn" id="signout">Sair</button></div></div>
+<div class="sidefoot">Quem recebe o link completo pode acessar os atendimentos, sem login ou senha.</div></aside>
+<main><div class="top"><strong>Central de atendimento</strong><span class="chip" id="userlabel">Acesso por link</span></div>
+<div class="content"><div id="loginbox" class="access hide"><h1>Link de acesso necessário</h1>
+<p class="muted">Abra o link completo compartilhado pela administração da Fibonacci. O link permite acesso direto à Central WhatsApp, sem cadastro ou senha.</p>
+<p id="loginmsg" class="footer" role="status"></p></div>
+<div id="workspace" class="hide"><div class="head"><div><div class="eyebrow">ATENDIMENTO UNIFICADO</div><h1>Central WhatsApp</h1><span class="muted">Um único número · Filas por setor · Entrada direta pelo link</span></div><div class="ctl"><button class="btn" id="refresh">Atualizar</button><button class="btn" id="copylink">Copiar link</button></div></div>
 <div class="notice" id="setupnote">As conversas aparecerão após a conexão do WhatsApp Business à API oficial da Meta. Não importa mensagens automaticamente sem autorização.</div>
 <div class="work"><section class="panel"><div class="panelhead"><b>Conversas</b><small class="muted" id="total">0</small></div>
 <div class="filterbar"><select id="deptfilter" aria-label="Filtrar setor"></select><input id="search" type="search" placeholder="Buscar contato ou telefone" aria-label="Buscar conversa"></div><div class="list" id="conversationlist"></div></section>
-<section class="panel"><div class="chathead"><div><strong id="chatname">Selecione uma conversa</strong><small id="chatmeta">Os dados são visíveis somente para usuários autorizados.</small></div>
+<section class="panel"><div class="chathead"><div><strong id="chatname">Selecione uma conversa</strong><small id="chatmeta">Quem possui este link pode visualizar todos os setores.</small></div>
 <div class="ctl"><select id="transfer" aria-label="Departamento da conversa" class="hide"></select><button id="closechat" class="btn hide">Concluir</button></div></div>
 <div id="messages" class="msgs"><div class="empty">Selecione uma conversa na coluna esquerda.</div></div>
 <form class="composer" id="sendform"><textarea id="compose" placeholder="Escreva uma mensagem..." maxlength="4096" aria-label="Sua mensagem" disabled></textarea><button class="btn primary" id="send" disabled>Enviar</button></form></section></div>
 <p id="status" class="footer" role="status"></p></div></div></main></div>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-const db=createClient('https://utgnupyeeofnlwinlbgt.supabase.co','sb_publishable_tBnfZ__L7I1-RWHfLQ-4KA_Cmu9x7-2',
-{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const API='https://utgnupyeeofnlwinlbgt.supabase.co/functions/v1/fibonacci-whatsapp-link';
+const access=new URLSearchParams(location.hash.slice(1)).get('access')||'';
 const $=id=>document.getElementById(id);
-const state={user:null,admin:false,departments:[],allowed:[],conversations:[],selected:null,messages:[]};
+const state={departments:[],allowed:[],conversations:[],selected:null,connected:false};
 const say=t=>$('status').textContent=t;
 const el=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==null&&value!==undefined)e.textContent=value;if(cls)e.className=cls;return e};
 const fmt=d=>{if(!d)return '';return new Date(d).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
-function switchScreen(logged){$('loginbox').classList.toggle('hide',logged);$('workspace').classList.toggle('hide',!logged)}
+const api=async(op,extra={})=>{
+ const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({access,op,...extra})});
+ const out=await res.json().catch(()=>({}));
+ if(!res.ok)throw Error(out.error||'Não foi possível acessar a central.');
+ return out;
+};
+function switchScreen(hasAccess){$('loginbox').classList.toggle('hide',hasAccess);$('workspace').classList.toggle('hide',!hasAccess)}
 async function authorize(){
- const {data:{user},error}=await db.auth.getUser();
- if(error||!user){switchScreen(false);return}
- const {data:staff,error:se}=await db.from('staff').select('role').eq('user_id',user.id).maybeSingle();
- if(se||!staff){switchScreen(false);$('loginmsg').textContent='Este usuário ainda não foi autorizado pela administração.';return}
- state.user=user;state.admin=staff.role==='admin';$('userlabel').textContent=state.admin?'Administrador':(user.email||'Funcionário');
- const {data:departments,error:de}=await db.from('wa_departments').select('slug,name,sort_order').eq('active',true).order('sort_order');
- if(de){switchScreen(false);$('loginmsg').textContent='Setores ainda não configurados no banco.';return}
- state.departments=departments||[];
- const {data:member,error:me}=await db.from('wa_memberships').select('department_slug').eq('user_id',user.id);
- if(me){switchScreen(false);$('loginmsg').textContent='Não foi possível validar suas permissões.';return}
- state.allowed=state.admin?state.departments.map(d=>d.slug):(member||[]).map(m=>m.department_slug);
- if(!state.allowed.length){switchScreen(false);$('loginmsg').textContent='Seu acesso está ativo, mas nenhum setor foi atribuído. Solicite ao administrador.';return}
- fillDeptOptions();switchScreen(true);await refresh();setInterval(()=>{if(state.user)refresh(true)},12000);
+ if(!/^[A-Za-z0-9_-]{40,128}$/.test(access)){switchScreen(false);$('loginmsg').textContent='O link está incompleto. Peça o link completo ao administrador.';return}
+ try{
+  const result=await api('bootstrap');
+  state.departments=result.departments||[];
+  state.allowed=state.departments.map(d=>d.slug);
+  state.connected=Boolean(result.connected);
+  $('userlabel').textContent='Acesso direto por link';
+  $('send').textContent=state.connected?'Enviar':'Não conectado';
+  fillDeptOptions();
+  document.querySelector('a.active[href="/whatsapp"]').href=location.pathname+location.hash;
+  switchScreen(true);
+  await refresh();
+  setInterval(()=>refresh(true),12000);
+ }catch(err){switchScreen(false);$('loginmsg').textContent=err.message||'Este link não está mais ativo.'}
 }
 function fillDeptOptions(){
  const filter=$('deptfilter'),transfer=$('transfer');filter.replaceChildren();transfer.replaceChildren();
- const all=el('option','Todos os meus setores');all.value='all';filter.append(all);
- for(const d of state.departments.filter(d=>state.allowed.includes(d.slug))){
-  const o=el('option',d.name);o.value=d.slug;filter.append(o)
- }
- for(const d of state.departments.filter(d=>state.allowed.includes(d.slug))){
-  const o=el('option',d.name);o.value=d.slug;transfer.append(o)
- }
+ const all=el('option','Todos os setores');all.value='all';filter.append(all);
+ for(const d of state.departments){const o=el('option',d.name);o.value=d.slug;filter.append(o)}
+ for(const d of state.departments){const o=el('option',d.name);o.value=d.slug;transfer.append(o)}
 }
 async function refresh(quiet=false){
- const {data,error}=await db.from('wa_conversations')
-  .select('id,wa_id,contact_name,department_slug,status,assigned_to,last_inbound_at,last_message_at')
-  .order('last_message_at',{ascending:false}).limit(250);
- if(error){if(!quiet)say('Não foi possível consultar conversas. Verifique o banco e as permissões.');return}
- state.conversations=data||[];
- $('setupnote').classList.toggle('hide',state.conversations.length>0);
- renderList();
- if(state.selected){
-  const current=state.conversations.find(c=>c.id===state.selected);
-  if(!current){state.selected=null;renderSelected();return}
-  await loadMessages();
- }
- if(!quiet)say('Conversas atualizadas.');
+ try{
+  const result=await api('list');
+  state.conversations=result.conversations||[];
+  $('setupnote').classList.toggle('hide',state.connected&&state.conversations.length>0);
+  renderList();
+  if(state.selected){
+   const current=state.conversations.find(c=>c.id===state.selected);
+   if(!current){state.selected=null;renderSelected();return}
+   await loadMessages();
+  }
+  if(!quiet)say('Conversas atualizadas.');
+ }catch(err){if(!quiet)say(err.message||'Não foi possível consultar conversas.')}
 }
 function renderList(){
  const root=$('conversationlist');root.replaceChildren();
@@ -88,16 +91,16 @@ function renderList(){
   const b=el('button',null,'chatitem'+(state.selected===c.id?' active':''));
   const name=el('b',c.contact_name);const dept=state.departments.find(d=>d.slug===c.department_slug)?.name||c.department_slug;
   b.append(name,el('small',dept+' · '+fmt(c.last_message_at)+' · '+(c.status==='open'?'Em atendimento':'Concluída')));
-  b.onclick=()=>selectChat(c.id);
-  root.append(b);
+  b.onclick=()=>selectChat(c.id);root.append(b)
  }
 }
 async function selectChat(id){state.selected=id;renderList();renderSelected();await loadMessages()}
 function renderSelected(){
  const c=state.conversations.find(x=>x.id===state.selected);
  $('chatname').textContent=c?.contact_name||'Selecione uma conversa';
- $('chatmeta').textContent=c?('WhatsApp: +'+c.wa_id+' · '+(c.status==='open'?'Em atendimento':'Concluída')):'Os dados são visíveis somente para usuários autorizados.';
- $('compose').disabled=!c||c.status!=='open';$('send').disabled=!c||c.status!=='open';
+ $('chatmeta').textContent=c?('WhatsApp: +'+c.wa_id+' · '+(c.status==='open'?'Em atendimento':'Concluída')):'Quem possui este link pode visualizar todos os setores.';
+ $('compose').disabled=!c||c.status!=='open'||!state.connected;
+ $('send').disabled=!c||c.status!=='open'||!state.connected;
  $('transfer').classList.toggle('hide',!c);
  $('closechat').classList.toggle('hide',!c);
  if(c){$('transfer').value=c.department_slug;$('closechat').textContent=c.status==='open'?'Concluir':'Reabrir'}
@@ -106,62 +109,46 @@ function renderSelected(){
 async function loadMessages(){
  const c=state.conversations.find(x=>x.id===state.selected);
  if(!c)return;
- const {data,error}=await db.from('wa_messages')
- .select('id,direction,body,status,created_at,message_type').eq('conversation_id',c.id)
- .order('created_at',{ascending:true}).limit(500);
- if(error){say('Não foi possível consultar o histórico.');return}
- const root=$('messages');root.replaceChildren();
- if(!data?.length){root.append(el('div','Ainda não há mensagens.','empty'));return}
- for(const m of data){
-  const bubble=el('div',m.body||'[Mensagem sem texto]','bubble '+m.direction);
-  bubble.append(el('small',fmt(m.created_at)+' · '+m.status));root.append(bubble);
- }
- root.scrollTop=root.scrollHeight;
+ try{
+  const result=await api('messages',{conversation_id:c.id});
+  const root=$('messages');root.replaceChildren();
+  if(!result.messages?.length){root.append(el('div','Ainda não há mensagens.','empty'));return}
+  for(const m of result.messages){
+   const bubble=el('div',m.body||'[Mensagem sem texto]','bubble '+m.direction);
+   bubble.append(el('small',fmt(m.created_at)+' · '+m.status));root.append(bubble)
+  }
+  root.scrollTop=root.scrollHeight;
+ }catch(err){say(err.message||'Não foi possível consultar histórico.')}
 }
-$('loginform').onsubmit=async e=>{
- e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
- const email=String(new FormData(e.target).get('email')||'').trim();
- const redirect=location.origin+'/whatsapp';
- const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirect}});
- $('loginmsg').textContent=error?'Não foi possível enviar o link. Confira seu cadastro e tente novamente.':'Se este e-mail estiver autorizado, você receberá o link para entrar.';
- button.disabled=false;
-};
 $('refresh').onclick=()=>refresh();
-$('signout').onclick=async()=>{state.user=null;await db.auth.signOut();location.reload()};
+$('copylink').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);say('Link completo copiado. Quem o receber poderá acessar a central.')}
+ catch{say('Copie o endereço completo da barra do navegador, incluindo a parte após #access=.')}
+};
 $('deptfilter').onchange=renderList;$('search').oninput=renderList;
 $('transfer').onchange=async e=>{
  const c=state.conversations.find(x=>x.id===state.selected);if(!c)return;
  const previous=c.department_slug,next=e.target.value;
- if(!state.allowed.includes(next)){say('Sem permissão para esse setor.');e.target.value=previous;return}
- const {error}=await db.from('wa_conversations').update({department_slug:next,assigned_to:null}).eq('id',c.id);
- if(error){say('Transferência não permitida.');e.target.value=previous;return}
- say('Conversa transferida.');await refresh();
+ try{await api('update',{conversation_id:c.id,department_slug:next});say('Conversa transferida.');await refresh()}
+ catch(err){say(err.message||'Transferência não permitida.');e.target.value=previous}
 };
 $('closechat').onclick=async()=>{
  const c=state.conversations.find(x=>x.id===state.selected);if(!c)return;
  const next=c.status==='open'?'closed':'open';
- const {error}=await db.from('wa_conversations').update({status:next}).eq('id',c.id);
- if(error){say('Não foi possível atualizar a conversa.');return}
- await refresh();
+ try{await api('update',{conversation_id:c.id,status:next});await refresh()}
+ catch(err){say(err.message||'Não foi possível atualizar a conversa.')}
 };
 $('sendform').onsubmit=async e=>{
  e.preventDefault();
  const c=state.conversations.find(x=>x.id===state.selected),body=$('compose').value.trim();
- if(!c||!body)return;
+ if(!c||!body||!state.connected)return;
  $('send').disabled=true;say('Enviando...');
- const {data:{session}}=await db.auth.getSession();
- if(!session){say('Sua sessão expirou. Faça login novamente.');return}
  try{
-  const res=await fetch('/api/whatsapp-send',{method:'POST',
-   headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
-   body:JSON.stringify({conversation_id:c.id,body})});
-  const out=await res.json();
-  if(!res.ok){say(out.error||'Falha no envio.');return}
-  $('compose').value='';say('Mensagem aceita pela Meta. A entrega será confirmada pelo WhatsApp.');
+  await api('send',{conversation_id:c.id,body});
+  $('compose').value='';say('Mensagem aceita pela Meta. Entrega pendente de confirmação.');
   await refresh();await loadMessages();
- }catch{say('Não foi possível alcançar a integração. Confira a conexão.')}
+ }catch(err){say(err.message||'Falha no envio.')}
  finally{$('send').disabled=false}
 };
-db.auth.onAuthStateChange((_event,session)=>{if(!session&&state.user){state.user=null;switchScreen(false)}});
 authorize().catch(()=>{switchScreen(false);$('loginmsg').textContent='Falha de conexão. Recarregue a página.'});
 </script></body></html>
