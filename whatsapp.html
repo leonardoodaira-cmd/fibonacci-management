@@ -73,7 +73,7 @@ async function refresh(quiet=false){
  if(state.selected){
   const current=state.conversations.find(c=>c.id===state.selected);
   if(!current){state.selected=null;renderSelected();return}
-  if(!quiet)await loadMessages();
+  await loadMessages();
  }
  if(!quiet)say('Conversas atualizadas.');
 }
